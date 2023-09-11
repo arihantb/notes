@@ -2,8 +2,9 @@
 author: Arihant Bedagkar
 title: Bit Manipulation
 created on: 05-09-2023, 08:30 PM
+tags:
+  - bit
 ---
-
 # Tricks
 
 1. Set the $i ^ {th}$ bit

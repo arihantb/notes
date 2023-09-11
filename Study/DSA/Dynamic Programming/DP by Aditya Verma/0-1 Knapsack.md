@@ -2,40 +2,25 @@
 author: Arihant Bedagkar
 title: 0-1 Knapsack
 created on: 08-09-2023, 05:56 PM
+tags:
+  - aditya_verma
+  - dynamic_programming
+  - knapsack
 ---
+## 0-1 Knapsack Problem
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/l02UxPYRmCQ?si=wRfA0VioIIK9xWB7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-## Knapsack Problem
-
-### Introduction
-
-In a knapsack problem, you will be given the weights ($w$) and value ($v$) array and a bag with some maximum capacity ($C$). The goal is to pick as many items from the array to fit in the bag within its maximum capacity such that the profit ($P$) is maximum. For the given input,
-$w = [1, 3, 4, 5]$
-$v = [1, 4, 5, 7]$
-$C = 7$
+In a 0-1 knapsack problem, you will be given the weights ($w$) and value ($v$) array and a bag with some maximum capacity ($C$). The goal is to pick as many items from the array to fit in the bag within its maximum capacity such that the profit ($P$) is maximum. For the given input,
+$w=[1,3,4,5]$
+$v=[1,4,5,7]$
+$C=7$
 
 The optimal solution is to choose the items with weights, $w_1=3$ and $w_2=4$, then the total weight $=7<=C$ and the maximum profit $=v_1+v_2=4+5=9$.
 
-### Types of Knapsack Problems
+## Approaches to Solve 0-1 Knapsack Problem
 
-1. **Fractional Knapsack**: In fractional knapsack, let's say, if a $10kg$ bag is filled up to $9kg$, and we have an item of weight $2kg$ and cost ₹$20$. Then, we can add $1kg$ of the same item with cost ₹$10$. In short, fractional quantity of items are allowed. ==This is purely a **Greedy** problem.==
-1. **0-1 Knapsack**: In 0-1 knapsack, fractional quantity of items are not allowed. There is a choice, whether to remove a smaller weight item to put in a bigger weight item or to discard the bigger weight item. The quantity of items is limited to $1$.
-2. **Unbounded Knapsack**: In unbounded knapsack, unlike the 0-1 knapsack, there is no restriction on the quantity of item. One item can be inserted multiple times.
-
-
-## Identifying Knapsack as a DP Problem
-
-For a question to be solved using DP, there are two conditions:
-- **Choice**: Items have a choice, whether to pick it or discard it.
-- **Optimal**: Find min, max, smallest, largest, etc..
-
-Here in knapsack,
-- **Choice**: Each item has a choice of whether to put in the bag or discard it. If the item is put in the bag, its value is counted towards the profit.
-- **Optimal**: Goal is to find the maximum profit.
-
-Let's look at different approaches to solve this problem.
-
+The approach to solve the 0-1 knapsack problem is same as any other DP problem.
 
 ### Recursive Solution of 0-1 Knapsack
 
@@ -92,7 +77,6 @@ def recursive(state_variables):
 	choice_diagram
 ```
 
-
 Let's code the choice diagram. The idea is to traverse the items and for each item make a recursive call based on its decision from choice diagram.
 Let's say we pick an item $k$. Then we can add it to knapsack only if its weight ($w_k$) $<=c$.
 
@@ -132,7 +116,6 @@ def recursive(n: int, C: int) -> int:
 For every item $k$, we make two recursive calls when $w_k<=C$, hence, the recursion tree will have $2$ branches at each level in worst case, resulting in $2^n$ leaves, where $n$ is the number of items.
 The time complexity of the above solution is $O(2^n)$.
 The space complexity is determined by the depth of the recursion tree, which in this case is equal to $n$, hence, the space complexity due to recursive call stack is $O(n)$.
-
 
 ### Memoization Solution of 0-1 Knapsack
 
@@ -206,7 +189,6 @@ def memoization(n: int, C: int) -> int:
 
 There are a total of $n$ different possible states for the number of items and $C$ different possible states for the capacity of the bag. Given the memoization, every state $(n,C)$ is solved just once. The time complexity is therefore $O(n*C)$.
 The space complexity of the function depends on the $dp$ matrix. The size of the matrix is defined by the maximum value of $n$ and $C$. Thus, the space complexity is $O(n*C)$.
-
 
 ### Tabulation Solution of 0-1 Knapsack
 
@@ -294,7 +276,6 @@ def tabulation(n: int, C: int) -> int:
 The time and space complexity are exactly same as that of the memoization approach. Hence, the time complexity is $O(n*C)$ and space complexity is $O(n*C)$.
 There are no recursive function calls, hence no additional recursive call stack space.
 
-
 ### Space Optimized Solution of 0-1 Knapsack
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/tyB0ztf0DNY?si=9OO7J4zU-kK35dKi&amp;start=1624" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -350,20 +331,34 @@ def space_optimized(n: int, C: int) -> int:
 
 **Note:** Always return the value from `dp_previous` instead of `dp_current`, because in case when size of $arr$ or $n=0$, then `dp_current` will not get initialized.
 
+A bit more optimized version of the above code:
+
+```python
+def space_optimized(n: int, C: int) -> int:
+	dp = [0] * (C + 1)
+	
+	for i in range(n):
+		for c in range(C, w[i] - 1, -1):
+			dp[c] = max(v[i] + dp[c - w[i]], dp[c])
+			
+	return dp[C]
+```
+
+- The inner loop goes from $C$ to $w[i]-1$ in reverse order. The reason is to ensure that we don't double count the value of a single item. By iterating backward, we're effectively using the old value (i.e., without the current item) before it's updated for the current item.
+- By iterating in this way, we implicitly ensure that $w[i]<=c$ because we start at the maximum capacity and decrease until we hit the weight of the current item.
 #### Complexity Analysis
 
 The time complexity is unchanged and is $O(n*C)$.
 The space complexity is reduced from $O(n*C)$ to $O(C)$.
 
-
 ## List of Problem Variations
 
 - Subset Sum: [InterviewBit](https://www.interviewbit.com/problems/subset-sum-problem/)
 - Equal Sum Partition: [Leetcode](https://leetcode.com/problems/partition-equal-subset-sum/)
-- Count of Subsets with a Given Sum: 
+- Count of Subsets with a Given Sum: [CodingNinjas](https://www.codingninjas.com/studio/problems/count-subsets-with-sum-k_3952532)
 - Minimum Subset Sum Difference: [Leetcode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/)
+- Count of Subsets with a Given Difference: [CodingNinjas](https://www.codingninjas.com/studio/problems/partitions-with-given-difference_3751628)
 - Target Sum: [Leetcode](https://leetcode.com/problems/target-sum/)
-- Number of Subsets and Given Difference: 
 
 ### Subset Sum
 
@@ -381,10 +376,10 @@ $sum=11$
 
 **Explanation:** There is only one subset $[3,8]$ whose sum $=11$.
 
-#### Similarity to Knapsack Problem
+#### Similarity to 0-1 Knapsack
 
-In knapsack problem, there are two lists of items, $w$ and $v$, weight and value of the items respectively, and there is a bag with maximum capacity ($C$).
-Here, $arr$ is analogous to $w$ and $sum$ is analogous to $v$, and similarly, instead finding the maximum profit, the problem asks to state whether it is possible to choose items such that the bag is at full capacity, analogous to subset whose sum is equal to given sum.
+In 0-1 knapsack problem, there are two lists of items, $w$ and $v$, weight and value of the items respectively, and there is a bag with maximum capacity ($C$).
+Here, $arr$ is analogous to $w$ and $sum$ is analogous to $C$, and similarly, instead of finding the maximum profit, the problem asks us to state whether it is possible to choose items such that the bag is at full capacity, analogous to subset whose sum is equal to given sum.
 
 #### Code Variation
 
@@ -399,7 +394,7 @@ Here, $arr$ is analogous to $w$ and $sum$ is analogous to $v$, and similarly, in
 | 4   | T   |     |     |     |     |     |     |     |     |     |     |     |
 
 - When $sum$ is $0$ and $arr$ is of any length, then it is always possible to construct a subset of $arr$ whose sum is $0$. There is only one such subset which is an empty subset ($\phi$).
-- When $sum$ is any number and $arr$ is of size 0, then it is never possible to construct a subset whose sum is equal to given $sum$, except when size of $arr$ is $0$.
+- When $sum$ is any number and $arr$ is of size $0$, then it is never possible to construct a subset whose sum is equal to given $sum$, except when size of $arr$ is $0$.
 
 ```python
 def subset_sum(arr: List[int], S: int) -> bool:
@@ -447,6 +442,18 @@ def subset_sum(arr: List[int], S: int) -> bool:
 	return dp_previous[S]
 ```
 
+```python
+def subset_sum(arr: List[int], S: int) -> bool:
+	n = len(arr)
+	dp = [True] + [False] * S
+	
+	for a in arr:
+		for s in range(S, a - 1, -1):
+			dp[s] |= dp[s - a]
+			
+	return dp[S]
+```
+
 #### Complexity Analysis
 
 The time complexity is exactly same as that of the tabulation approach of knapsack problem.
@@ -467,7 +474,7 @@ $arr=[1,5,11,5]$
 
 **Explanation:** There is only one way to partition the $arr$, $[1,5,5]$ and $[11]$, both the partitions have a sum of $11$.
 
-#### Similarity to Subset Sum Problem
+#### Similarity to Subset Sum
 
 In subset sum problem, there was a list of items, $arr$, and a given $sum$.
 Here, there is no $sum$ given in the problem explicitly, but can be derived easily. The problem asks to divide the subset into two partitions with equal sum, hence, the problem statement can be modified as to find if there exists a partition in $arr$ whose sum is equal to $\frac {sum(arr)} 2$.
@@ -546,6 +553,37 @@ def equal_sum_partition(arr: List[int]) -> bool:
 	return dp_previous[S]
 ```
 
+```python
+def equal_sum_partition(arr: List[int]) -> bool:
+	n = len(arr)
+	S = sum(arr)
+
+	if S & 1:
+		return False
+
+	S //= 2
+	
+	# Initialization has been simplified
+	dp = [True] + [False] * S
+
+	for a in arr:
+		for s in range(S, a - 1, -1):
+			dp[s] |= dp[s - a]
+
+	return dp[S]
+```
+
+```python
+def equal_sum_partition(arr: List[int]) -> bool:
+	n = len(arr)
+	S = sum(arr)
+
+	if S & 1:
+		return False
+
+	return subset_sum(n, S // 2)
+```
+
 #### Complexity Analysis
 
 The time and space complexity is same as that of the subset sum problem.
@@ -564,11 +602,11 @@ Given a list of numbers $arr$ and a value $sum$, return the count of subsets of 
 $arr=[2,3,5,6,8,10]$
 $sum=10$
 
-**Output:** 3
+**Output:** $3$
 
-**Explanation:** There are 3 subsets with sum $=10$, $[2,3,5]$, $[2,8]$, $[10]$.
+**Explanation:** There are $3$ subsets with sum $=10$, $[2,3,5]$, $[2,8]$, $[10]$.
 
-#### Similarity to Subset Sum Problem
+#### Similarity to Subset Sum
 
 In subset sum problem, there was a list of items, $arr$, and a given $sum$ and the problem asked if there exists such a subset whose sum is equal to the given $sum$.
 Here, instead of finding whether there is any such subset, we have to find the number of subsets whose sum is equal to the given $sum$.
@@ -588,12 +626,12 @@ Here, instead of finding whether there is any such subset, we have to find the n
 | 6   | 1   |     |     |     |     |     |     |     |     |     |     |
 
 - When $sum$ is $0$ and $arr$ is of any length, then it is always possible to construct a subset of $arr$ whose sum is $0$. There is only one such subset which is an empty subset ($\phi$).
-- When $sum$ is any number and $arr$ is of size 0, then it is never possible to construct a subset whose sum is equal to given $sum$, except when size of $arr$ is $0$.
+- When $sum$ is any number and $arr$ is of size $0$, then it is never possible to construct a subset whose sum is equal to given $sum$, except when size of $arr$ is $0$.
 
 Since we have to find the count of subsets, we just replace the `or` condition with $+$ to count the total subsets for each choice.
 
 ```python
-def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> bool:
+def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> int:
 	n = len(arr)
 	dp = [[-1] * (S + 1) for _ in range(n + 1)]
 
@@ -618,9 +656,7 @@ def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> bool:
 **Space Optimization:** The code is refactored and simplified.
 
 ```python
-def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> bool:
-	n = len(arr)
-	
+def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> int:
 	# Initialization has been simplified
 	dp_previous = [1] + [0] * S
 
@@ -636,6 +672,17 @@ def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> bool:
 		dp_previous = dp_current
 
 	return dp_previous[S]
+```
+
+```python
+def count_of_subsets_with_a_given_sum(arr: List[int], S: int) -> int:
+	dp = [1] + [0] * S
+
+	for a in arr:
+		for s in range(S, a - 1, -1):
+			dp[s] += dp[s - a]
+
+	return dp[S]
 ```
 
 #### Complexity Analysis
@@ -654,11 +701,11 @@ Given a list of numbers $arr$, return the minimum absolute difference of the sum
 **Input:**
 $arr=[1,6,11,5]$
 
-**Output:** 1
+**Output:** $1$
 
 **Explanation:** The two partitions are $[1,6,5]$ and $[11]$, the absolute difference of sum of partitions is $1$. This is the minimum possible difference.
 
-#### Similarity to Equal Sum Partition Problem
+#### Similarity to Equal Sum Partition
 
 In equal sum partition problem, there was a list of items, $arr$, and the $sum$ was derived from the sum of the $arr$.
 In that problem, the goal was to find two partitions for which sum $s_1=s_2=\frac {sum(arr)} 2$, or $s_1-s_2=0$. 
@@ -679,7 +726,7 @@ If $s_2$ < $\frac s 2$, then $s-2s_2>=0$. Hence, the minimum value will occur fo
 The most suitable candidate is the last `True` column.
 
 ```python
-def minimum_subset_sum_difference(arr: List[int]) -> bool:
+def minimum_subset_sum_difference(arr: List[int]) -> int:
 	n = len(arr)
 	S = sum(arr)
 	S_half = S // 2
@@ -710,8 +757,7 @@ def minimum_subset_sum_difference(arr: List[int]) -> bool:
 **Space Optimization:** The code is refactored and simplified.
 
 ```python
-def minimum_subset_sum_difference(arr: List[int]) -> bool:
-	n = len(arr)
+def minimum_subset_sum_difference(arr: List[int]) -> int:
 	S = sum(arr)
 	S_half = S // 2
 
@@ -736,6 +782,23 @@ def minimum_subset_sum_difference(arr: List[int]) -> bool:
 	return S - 2 * s_1
 ```
 
+```python
+def minimum_subset_sum_difference(arr: List[int]) -> int:
+	S = sum(arr)
+	S_half = S // 2
+	dp = [True] + [False] * S_half
+
+	for a in arr:
+		for s in range(S_half, a - 1, -1):
+			dp[s] |= dp[s - a]
+
+	for index, value in enumerate(dp):
+		if value:
+			s_1 = index
+	
+	return S - 2 * s_1
+```
+
 #### Complexity Analysis
 
 The time complexity is same as that of the subset sum and with the additional for loop it is, $O(n*S)+O(S)=O(n*S)$.
@@ -753,9 +816,9 @@ Given a list of numbers $arr$ and a value $diff$, return the number of ways to c
 $arr=[1,1,2,3]$
 $diff=1$
 
-**Output:** 4
+**Output:** $3$
 
-**Explanation:** There are only 4 possible ways to choose the two partitions whose $diff$ is $1$.
+**Explanation:** There are only $3$ possible ways to choose the two partitions whose $diff$ is $1$.
 - $[1,2]$ and $[1,3]$.
 - $[1,1,2]$ and $[3]$.
 - $[1,1,3]$ and $[2]$.
@@ -783,10 +846,10 @@ This is exactly same as finding the count of subsets with a given sum problem.
 | 4   | 1   |     |     |     |
 
 - When $sum$ is $0$ and $arr$ is of any length, then it is always possible to construct a subset of $arr$ whose sum is $0$. There is only one such subset which is an empty subset ($\phi$).
-- When $sum$ is any number and $arr$ is of size 0, then it is never possible to construct a subset whose sum is equal to given $sum$, except when size of $arr$ is $0$.
+- When $sum$ is any number and $arr$ is of size $0$, then it is never possible to construct a subset whose sum is equal to given $sum$, except when size of $arr$ is $0$.
 
 ```python
-def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> bool:
+def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> int:
 	n = len(arr)
 	S = (sum(arr) - diff) // 2
 	dp = [[-1] * (S + 1) for _ in range(n + 1)]
@@ -812,7 +875,7 @@ def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> bool:
 **Space Optimization:** The code is refactored and simplified.
 
 ```python
-def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> bool:
+def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> int:
 	n = len(arr)
 	S = (sum(arr) - diff) // 2
 	
@@ -834,7 +897,7 @@ def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> bool:
 ```
 
 ```python
-def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> bool:
+def count_of_subsets_with_a_given_diff(arr: List[int], diff: int) -> int:
 	S = (sum(arr) - diff) // 2
 	return count_of_subsets_with_a_given_sum(arr, S)
 ```
@@ -855,9 +918,9 @@ Given a list of non-negative integers, $arr$, and a target sum $target$. You hav
 $arr=[1,1,1,1,1]$
 $target=3$
 
-**Output:** 5
+**Output:** $5$
 
-**Explanation:** There are only 5 ways to assign symbols to make the sum of $arr$ be $target=3$.
+**Explanation:** There are only $5$ ways to assign symbols to make the sum of $arr$ be $target=3$.
 - $-1+1+1+1+1=3$
 - $+1-1+1+1+1=3$
 - $+1+1-1+1+1=3$
@@ -875,7 +938,7 @@ Hence, this problem is now reduced exactly to count of subsets with a given diff
 The code exactly same as that of the count of subsets with a given difference problem.
 
 ```python
-def target_sum(arr: List[int], target: int) -> bool:
+def target_sum(arr: List[int], target: int) -> int:
 	n = len(arr)
 	S = (sum(arr) - target) // 2
 	dp = [[-1] * (S + 1) for _ in range(n + 1)]
@@ -901,7 +964,7 @@ def target_sum(arr: List[int], target: int) -> bool:
 **Space Optimization:** The code is refactored and simplified.
 
 ```python
-def target_sum(arr: List[int], target: int) -> bool:
+def target_sum(arr: List[int], target: int) -> int:
 	n = len(arr)
 	S = (sum(arr) - target) // 2
 	
@@ -923,7 +986,7 @@ def target_sum(arr: List[int], target: int) -> bool:
 ```
 
 ```python
-def target_sum(arr: List[int], target: int) -> bool:
+def target_sum(arr: List[int], target: int) -> int:
 	return count_of_subsets_with_a_given_diff(arr, target)
 ```
 #### Complexity Analysis

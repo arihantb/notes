@@ -2,8 +2,10 @@
 author: Arihant Bedagkar
 title: Number Theory
 created on: 05-09-2023, 07:47 PM
+tags:
+  - math
+  - modular_arithmetic
 ---
-
 # Modular Arithmetic
 
 Following are the formulae for modular arithmetic:
