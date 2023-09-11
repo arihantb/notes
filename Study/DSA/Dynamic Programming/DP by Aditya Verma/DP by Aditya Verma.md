@@ -17,7 +17,7 @@ These notes are from the YouTube playlist of Aditya Verma: [Link](https://www.yo
 
 ## Approach to solve DP questions
 
-Recursion $\rightarrow$ Memoization $\rightarrow$ Top-down $\rightarrow$ Bottom-up
+Recursion $\rightarrow$ Top-down (Memoization) $\rightarrow$ Bottom-up (Tabulation) $\rightarrow$ Space Optimization
 
 ## Types of Problems
 

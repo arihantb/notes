@@ -148,9 +148,17 @@
               "type": "git-view",
               "state": {}
             }
+          },
+          {
+            "id": "18360fb92e45805c",
+            "type": "leaf",
+            "state": {
+              "type": "advanced-tables-toolbar",
+              "state": {}
+            }
           }
         ],
-        "currentTab": 4
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
