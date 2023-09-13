@@ -30,7 +30,7 @@ For each of the following types of problems, we will look at these 4 steps.
 - [[0-1 Knapsack]]
 - [[Unbounded Knapsack]]
 - [[Fibonacci]]
-- [[LCS]]
+- [[Longest Common Subsequence]]
 - [[LIS]]
 - [[Kadane's Algorithm]]
 - [[Matrix Chain Multiplication]]

@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/0-1 Knapsack.md",
+                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/Longest Common Subsequence.md",
                 "mode": "source",
                 "source": false
               }
@@ -26,6 +26,18 @@
               "type": "markdown",
               "state": {
                 "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/0-1 Knapsack.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "1fa2d2f67e965342",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/Unbounded Knapsack.md",
                 "mode": "source",
                 "source": false
               }
@@ -97,7 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/0-1 Knapsack.md",
+                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/Longest Common Subsequence.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +126,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/0-1 Knapsack.md",
+                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/Longest Common Subsequence.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -137,7 +149,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/0-1 Knapsack.md"
+                "file": "Study/DSA/Dynamic Programming/DP by Aditya Verma/Longest Common Subsequence.md"
               }
             }
           },
@@ -178,8 +190,10 @@
   },
   "active": "6c440de1802e2685",
   "lastOpenFiles": [
-    "Study/DSA/Dynamic Programming/DP by Aditya Verma/Unbounded Knapsack.md",
     "Study/DSA/Dynamic Programming/DP by Aditya Verma/0-1 Knapsack.md",
+    "Study/DSA/Dynamic Programming/DP by Aditya Verma/Longest Common Subsequence.md",
+    "().md",
+    "Study/DSA/Dynamic Programming/DP by Aditya Verma/Unbounded Knapsack.md",
     "Study/DSA/Dynamic Programming/DP by Aditya Verma/DP by Aditya Verma.md",
     "[[0-1 Knapsack.md",
     "[[0-1.md",
@@ -210,12 +224,9 @@
     "zigzag_conversion 2.png",
     "Study/Leetcode/Leetcode Solutions/6..md",
     "Study/Leetcode",
-    "().md",
     "Study/Leetcode Solutions/Untitledsdf.md",
     "Study/Leetcode Solutions/2. Nom.md",
-    "Untitled.md",
     "Templates",
-    "Study/Leetcode/Leetcode Solutions",
-    "Study/Note.md"
+    "Study/Leetcode/Leetcode Solutions"
   ]
 }

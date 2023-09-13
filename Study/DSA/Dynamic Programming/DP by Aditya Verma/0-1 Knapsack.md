@@ -32,17 +32,16 @@ The approach to solve the 0-1 knapsack problem is same as any other DP problem.
 2. Create the recursive function with parameters. These parameters are dynamic and change with each function call. Let's call them **State Variables**.
 3. Create the **Base Condition** by identifying the smallest valid input. Return value of the base condition is the answer of the problem for this smallest input.
 
-Let's look at these steps for 0-1 knapsack problem.
 **Choice Diagram**:
 
 ```mermaid
 %%{init: { "htmlLabels": true } }%%
 flowchart TD
-	id1(<i>w<sub>k</sub></i>)
-	id2(<i>w<sub>k</sub><=c</i>)
-	id3(<i>w<sub>k</sub>>c</i>)
-	id4("✅")
-	id5("❎")
+	id1(<i>w<sub>i</sub></i>)
+	id2(<i>w<sub>i</sub><=c</i>)
+	id3(<i>w<sub>i</sub>>c</i>)
+	id4("<i>C-w[i]</i>")
+	id5("<i>C</i>")
 
 	id1 --> id2
 	id1 --> id3
@@ -51,7 +50,7 @@ flowchart TD
 	id3 --> id5
 ```
 
-When weight ($w_k$) of the $k^{th}$ item $<=$ capacity ($c$), then we can either pick (✅) or discard (❎) it. If it is $>c$, then we have to discard it.
+When weight ($w_i$) of the $i^{th}$ item $<=$ capacity ($c$), then we can either pick or discard it. If it is $>c$, then we have to discard it. When it is picked we evaluate the remaining $C-w[i]$ capacity. When it is discarded, the capacity remains unchanged.
 
 **State Variables**:
 On each function call, the things that would change are the number of the items ($n$) and the bag capacity ($C$). The recursive function returns the profit for the chosen items and the remaining bag capacity.
@@ -121,9 +120,9 @@ The space complexity is determined by the depth of the recursion tree, which in 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/fJbIuhs24zQ?si=qmlZvoc241GYWzM4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-In the recursive solution, there are two identical calls being made $f(n-1,C)$, hence the calls are overlapping. This means that in a recursion tree, some of the function calls are repeated.
+In the recursive solution, there are two identical calls being made $f(n-1,C')$, hence the calls are overlapping. This means that in a recursion tree, some of the function calls are repeated.
 
-In memoizatioin solution, we will create a $dp$ matrix of dimensions $d$, where $d$ is the number of **state variables**. For 0-1 knapsack, the dimension of $dp$ matrix is $2$.
+In memoization solution, we will create a $dp$ matrix of dimensions $d$, where $d$ is the number of **state variables**. For 0-1 knapsack, the dimension of $dp$ matrix is $2$.
 
 The size of each dimension is the maximum value of the corresponding parameter.
 For 0-1 knapsack, the parameters are the remaining items ($n$) and the current bag capacity ($C$).
