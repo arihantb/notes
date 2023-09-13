@@ -37,11 +37,11 @@ The approach to solve the 0-1 knapsack problem is same as any other DP problem.
 ```mermaid
 %%{init: { "htmlLabels": true } }%%
 flowchart TD
-	id1(<i>w<sub>i</sub></i>)
-	id2(<i>w<sub>i</sub><=c</i>)
-	id3(<i>w<sub>i</sub>>c</i>)
-	id4("<i>C-w[i]</i>")
-	id5("<i>C</i>")
+	id1(w<sub>i</sub>)
+	id2(w<sub>i</sub> <= c)
+	id3(w<sub>i</sub> > c)
+	id4("C - w[i]")
+	id5(C)
 
 	id1 --> id2
 	id1 --> id3

@@ -40,12 +40,12 @@ The approach to solve the LCS problem is same as any other DP problem.
 ```mermaid
 %%{init: { "htmlLabels": true } }%%
 flowchart TD
-	id1(<i>s<sub>n</sub>,t<sub>m</sub></i>)
-	id2(<i>s<sub>n</sub>=t<sub>m</sub></i>)
-	id3("<i>s<sub>n</sub>&ne;t<sub>m</sub></i>")
-	id4(<i>n-1,m-1</i>)
-	id5(<i>n-1,m</i>)
-	id6(<i>n,m-1</i>)
+	id1(s<sub>n</sub>, t<sub>m</sub>)
+	id2(s<sub>n</sub> = t<sub>m</sub>)
+	id3("s<sub>n</sub> &ne; t<sub>m</sub>")
+	id4(n-1, m-1)
+	id5(n-1, m)
+	id6(n, m-1)
 
 	id1 --> id2
 	id1 --> id3
@@ -1129,8 +1129,10 @@ Instead of keeping track of the indices, we increment the count whenever $dp[i][
 ```python
 def count_of_palindromic_substring(s: str) -> int:
 	n = len(s)
-	dp_current = [False] * n
-	dp_next = [False] * n
+
+	# Initialization has been simplified
+	dp_current = [True] * n
+	dp_next = [True] * n
 	count = n
 
 	for i in range(n - 1, -1, -1):
