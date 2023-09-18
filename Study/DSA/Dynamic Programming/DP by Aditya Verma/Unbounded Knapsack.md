@@ -96,7 +96,7 @@ Similar to [tabulation solution of 0-1 knapsack](0-1%20Knapsack#Tabulation%20Sol
 
 ```python
 def tabulation(n: int, C: int) -> int:
-	dp = [[-1] * (C + 1) for _ in range(n + 1)]
+	dp = [[0] * (C + 1) for _ in range(n + 1)]
 
 	for i in range(n + 1):
 		for c in range(C + 1):
@@ -168,9 +168,9 @@ The space complexity is $O(C)$.
 
 ## List of Problem Variations
 
-- Rod Cutting: [CodingNinjas](https://www.codingninjas.com/studio/problems/rod-cutting-problem_800284)
-- Coin Change I: [Leetcode](https://leetcode.com/problems/coin-change-ii/)
-- Coin Change II: [Leetcode](https://leetcode.com/problems/coin-change/)
+- [Rod Cutting](Unbounded%20Knapsack#Rod%20Cutting): [CodingNinjas](https://www.codingninjas.com/studio/problems/rod-cutting-problem_800284)
+- [Coin Change I](Unbounded%20Knapsack#Coin%20Change%20I): [Leetcode](https://leetcode.com/problems/coin-change-ii/)
+- [Coin Change II](Unbounded%20Knapsack#Coin%20Change%20II): [Leetcode](https://leetcode.com/problems/coin-change/)
 
 ### Rod Cutting
 

@@ -209,7 +209,7 @@ Let's look at the matrix below for $n=4$ and $m=4$,
 | 3   | x   |     |           |     |           |
 | 4   | x   |     |           |     | $p_{4,4}$ |     |
 
-Here, $p_{2,2}$ is a sub-problem which gives the maximum length of subsequence for $n=2$ and $m=2$, similarly, $p_{4,4}$ is the maximum length of subsequence for the given problem
+Here, $p_{2,2}$ is a sub-problem which gives the maximum length of subsequence for $n=2$ and $m=2$, similarly, $p_{4,4}$ is the maximum length of subsequence for the given problem.
 The cells marked in `x` are reserved for initialization.
 
 #### Steps to Tabulate the Memoized Code
@@ -256,7 +256,7 @@ for i in range(1, n + 1):
 
 ```python
 def tabulation(n: int, m: int) -> int:
-	dp = [[-1] * (m + 1) for _ in range(n + 1)]
+	dp = [[0] * (m + 1) for _ in range(n + 1)]
 
 	for i in range(n + 1):
 		for j in range(m + 1):
@@ -288,15 +288,15 @@ In the tabulation approach, the state variable $i$ of the $dp$ array was determi
 2. Create a $dp$ matrix of dimension $d-1$ for each row the $i^{th}$ row is dependent on. Here, the `current` row $i$ is only dependent on the `previous` row $i-1$ row.
 
 ```python
-dp_previous = [-1] * (m + 1)
-dp_current = [-1] * (m + 1)
+dp_previous = [0] * (m + 1)
+dp_current = [0] * (m + 1)
 ```
 
 3. Replace the $dp[i]$ with $dp\_current[c]$ and $dp[i-1]$ with $dp\_previous[c]$ and update the previous row to the current row and reset the current row.
 
 ```python
 for i in range(1, n + 1):
-	dp_current = [-1] * (m + 1)
+	dp_current = [0] * (m + 1)
 
     for j in range(1, m + 1):
         if s[i - 1] == t[j - 1]:
@@ -311,7 +311,6 @@ for i in range(1, n + 1):
 
 ```python
 def space_optimized(n: int, m: int) -> int:
-	# Initialization step has been simplified
 	dp_previous = [0] * (m + 1)
 
 	for i in range(1, n + 1):
@@ -1137,7 +1136,7 @@ def count_of_palindromic_substring(s: str) -> int:
 
 	for i in range(n - 1, -1, -1):
 		for j in range(i + 1, n):
-			dp_current[j] = s[i] == s[j] and (j - i < 2 or dp_next[j])
+			dp_current[j] = s[i] == s[j] and (j - i < 2 or dp_next[j - 1])
 			count += dp_current[j]
 
 		dp_current, dp_next = dp_next, dp_current

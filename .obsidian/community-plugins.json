@@ -2,5 +2,7 @@
   "templater-obsidian",
   "dataview",
   "table-editor-obsidian",
-  "obsidian-git"
+  "obsidian-git",
+  "obsidian-icon-folder",
+  "obsidian-editor-shortcuts"
 ]

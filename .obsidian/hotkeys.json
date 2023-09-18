@@ -1,1 +1,22 @@
-{}
+{
+  "editor:swap-line-up": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "ArrowUp"
+    }
+  ],
+  "editor:swap-line-down": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "ArrowDown"
+    }
+  ],
+  "table-editor-obsidian:table-control-bar": [],
+  "editor:open-link-in-new-leaf": [],
+  "editor:delete-paragraph": [],
+  "editor:toggle-checklist-status": []
+}

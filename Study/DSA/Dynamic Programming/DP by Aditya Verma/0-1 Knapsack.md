@@ -206,7 +206,7 @@ Let's look at the matrix below for $n=4$ and $C=7$,
 | 3   | x   |     |     |     |           |     |     |           |
 | 4   | x   |     |     |     |           |     |     | $p_{4,7}$ |
 
-Here, $p_{2,4}$ is a sub-problem which gives the profit for $n=2$ and $C=4$, similarly, $p_{4,7}$ is the profit for the given problem
+Here, $p_{2,4}$ is a sub-problem which gives the profit for $n=2$ and $C=4$, similarly, $p_{4,7}$ is the profit for the given problem.
 The cells marked in `x` are reserved for initialization.
 
 #### Steps to Tabulate the Memoized Code
@@ -253,7 +253,7 @@ for i in range(1, n + 1):
 
 ```python
 def tabulation(n: int, C: int) -> int:
-	dp = [[-1] * (C + 1) for _ in range(n + 1)]
+	dp = [[0] * (C + 1) for _ in range(n + 1)]
 
 	for i in range(n + 1):
 		for c in range(C + 1):
@@ -287,15 +287,15 @@ In the tabulation approach, the state variable $i$ of the $dp$ array was determi
 2. Create a $dp$ matrix of dimension $d-1$ for each row the $i^{th}$ row is dependent on. Here, the `current` row $i$ is only dependent on the `previous` row $i-1$ row.
 
 ```python
-dp_previous = [-1] * (C + 1)
-dp_current = [-1] * (C + 1)
+dp_previous = [0] * (C + 1)
+dp_current = [0] * (C + 1)
 ```
 
 3. Replace the $dp[i]$ with $dp\_current[c]$ and $dp[i-1]$ with $dp\_previous[c]$ and update the previous row to the current row and reset the current row.
 
 ```python
 for i in range(1, n + 1):
-	dp_current = [-1] * (C + 1)
+	dp_current = [0] * (C + 1)
 
     for c in range(1, C + 1):
         if w[i - 1] <= c:
@@ -310,7 +310,6 @@ for i in range(1, n + 1):
 
 ```python
 def space_optimized(n: int, C: int) -> int:
-	# Initialization step has been simplified
 	dp_previous = [0] * (C + 1)
 
 	# Range of `i` has been simplified
@@ -352,12 +351,12 @@ The space complexity is reduced from $O(n*C)$ to $O(C)$.
 
 ## List of Problem Variations
 
-- Subset Sum: [InterviewBit](https://www.interviewbit.com/problems/subset-sum-problem/)
-- Equal Sum Partition: [Leetcode](https://leetcode.com/problems/partition-equal-subset-sum/)
-- Count of Subsets with a Given Sum: [CodingNinjas](https://www.codingninjas.com/studio/problems/count-subsets-with-sum-k_3952532)
-- Minimum Subset Sum Difference: [Leetcode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/)
-- Count of Subsets with a Given Difference: [CodingNinjas](https://www.codingninjas.com/studio/problems/partitions-with-given-difference_3751628)
-- Target Sum: [Leetcode](https://leetcode.com/problems/target-sum/)
+- [Subset Sum](0-1%20Knapsack#Subset%20Sum): [InterviewBit](https://www.interviewbit.com/problems/subset-sum-problem/)
+- [Equal Sum Partition](0-1%20Knapsack#Equal%20Sum%20Partition): [Leetcode](https://leetcode.com/problems/partition-equal-subset-sum/)
+- [Count of Subsets with a Given Sum](0-1%20Knapsack#Count%20of%20Subsets%20with%20a%20Given%20Sum): [CodingNinjas](https://www.codingninjas.com/studio/problems/count-subsets-with-sum-k_3952532)
+- [Minimum Subset Sum Difference](0-1%20Knapsack#Minimum%20Subset%20Sum%20Difference): [Leetcode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/)
+- [Count of Subsets with a Given Difference](0-1%20Knapsack#Count%20of%20Subsets%20with%20a%20Given%20Difference): [CodingNinjas](https://www.codingninjas.com/studio/problems/partitions-with-given-difference_3751628)
+- [Target Sum](0-1%20Knapsack#Target%20Sum): [Leetcode](https://leetcode.com/problems/target-sum/)
 
 ### Subset Sum
 
