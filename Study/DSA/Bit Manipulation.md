@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: Bit Manipulation
+title: bit-manipulation
 created on: 05-09-2023, 08:30 PM
 tags:
   - bit

@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: Unbounded Knapsack
+title: unbounded-knapsack
 created on: 11-09-2023, 10:28 AM
 tags:
   - aditya_verma
@@ -24,7 +24,7 @@ The approach to solve the unbounded knapsack problem is same as any other DP pro
 
 ### Recursive Solution of Unbounded Knapsack
 
-The recursive solution of unbounded knapsack is similar to that of the [recursive solution of 0-1 knapsack](0-1%20Knapsack#Recursive%20Solution%20of%200-1%20Knapsack).
+The recursive solution of unbounded knapsack is similar to that of the [recursive solution of 0-1 knapsack](0-1%20Knapsack.md#Recursive%20Solution%20of%200-1%20Knapsack).
 
 The only difference is this function call:
 
@@ -60,7 +60,7 @@ Hence, the time complexity is $O(2^n)$ and the space complexity due to recursive
 
 ### Memoization Solution of Unbounded Knapsack
 
-Similar to [memoization solution of 0-1 knapsack](0-1%20Knapsack#Memoization%20Solution%20of%200-1%20Knapsack).
+Similar to [memoization solution of 0-1 knapsack](0-1%20Knapsack.md#Memoization%20Solution%20of%200-1%20Knapsack).
 
 #### Final Code
 
@@ -90,7 +90,7 @@ Hence, the time complexity is $O(n*C)$ and the space complexity due to recursive
 
 ### Tabulation Solution of Unbounded Knapsack
 
-Similar to [tabulation solution of 0-1 knapsack](0-1%20Knapsack#Tabulation%20Solution%20of%200-1%20Knapsack).
+Similar to [tabulation solution of 0-1 knapsack](0-1%20Knapsack.md#Tabulation%20Solution%20of%200-1%20Knapsack).
 
 #### Final Code
 
@@ -121,7 +121,7 @@ There are no recursive function calls, hence no additional recursive call stack 
 
 ### Space Optimized Solution of Unbounded Knapsack
 
-Similar to [space optimized solution of 0-1 knapsack](0-1%20Knapsack#Space%20Optimized%20Solution%20of%200-1%20Knapsack).
+Similar to [space optimized solution of 0-1 knapsack](0-1%20Knapsack.md#Space%20Optimized%20Solution%20of%200-1%20Knapsack).
 
 #### Final Code
 
@@ -168,9 +168,9 @@ The space complexity is $O(C)$.
 
 ## List of Problem Variations
 
-- [Rod Cutting](Unbounded%20Knapsack#Rod%20Cutting): [CodingNinjas](https://www.codingninjas.com/studio/problems/rod-cutting-problem_800284)
-- [Coin Change I](Unbounded%20Knapsack#Coin%20Change%20I): [Leetcode](https://leetcode.com/problems/coin-change-ii/)
-- [Coin Change II](Unbounded%20Knapsack#Coin%20Change%20II): [Leetcode](https://leetcode.com/problems/coin-change/)
+- [Rod Cutting](Unbounded%20Knapsack.md#Rod%20Cutting): [CodingNinjas](https://www.codingninjas.com/studio/problems/rod-cutting-problem_800284)
+- [Coin Change I](Unbounded%20Knapsack.md#Coin%20Change%20I): [Leetcode](https://leetcode.com/problems/coin-change-ii/)
+- [Coin Change II](Unbounded%20Knapsack.md#Coin%20Change%20II): [Leetcode](https://leetcode.com/problems/coin-change/)
 
 ### Rod Cutting
 
@@ -266,7 +266,7 @@ Rest of the logic is exactly same as that of the unbounded knapsack.
 
 #### Code Variation
 
-Initialization is similar to [Count of Subsets with a Given Sum](0-1%20Knapsack#Count%20of%20Subsets%20with%20a%20Given%20Sum#Code%20Variation).
+Initialization is similar to [Count of Subsets with a Given Sum](0-1%20Knapsack.md#Count%20of%20Subsets%20with%20a%20Given%20Sum#Code%20Variation).
 
 ```python
 def coin_change_i(n: int, S: List[int]) -> int:

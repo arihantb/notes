@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: Number Theory
+title: number-theory
 created on: 05-09-2023, 07:47 PM
 tags:
   - math

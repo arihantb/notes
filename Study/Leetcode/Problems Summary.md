@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: Problems Summary
+title: problems-summary
 created on: 07-09-2023, 05:15 PM
 ---
 Create a data view for the list of problems based on difficulty, tags, etc.

@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: Matrix Chain Multiplication
+title: matrix-chain-multiplication
 created on: 13-09-2023, 11:43 PM
 tags:
   - aditya_verma
@@ -90,7 +90,7 @@ def recursive(arr: List[int], i: int, j: int) -> int:
 #### Complexity Analysis
 
 Let $T(n)$ be the total number of ways to place parentheses in the matrix chain, where $T(n)$ is defined as
-$$T(n)=\begin{cases}\displaystyle\sum_{i=1}^{n−1} ​T(i)+T(n−i)&n\geq2\\1&n=1\end{cases}$$
+$$T(n)=\begin{cases}\displaystyle\sum_{i=1}^{n−1} ​T(i)+T(n−i)&n\ge2\\1&n=1\end{cases}$$
 On solving the above recurrence relation, we get $T(n)=O(2^n)$ which grows at an exponential rate. Hence, the time complexity is $O(2^n)$.
 
 For space complexity, the main consideration is the recursive function call stack, which will have a maximum depth of $n$. Therefore, the space complexity is $O(n)$.
@@ -228,9 +228,9 @@ There are no recursive function calls, hence no additional recursive call stack 
 
 ## List of Problem Variations
 
-- [Palindrome Partitioning](Matrix%20Chain%20Multiplication#Palindrome%20Partitioning): [Leetcode](https://leetcode.com/problems/palindrome-partitioning-ii/)
-- [Evaluate Expression to True](Matrix%20Chain%20Multiplication#Evaluate%20Expression%20to%20True): [CodingNinjas](https://www.codingninjas.com/studio/problems/problem-name-boolean-evaluation_1214650?leftPanelTab=0)
-- [Egg Drop](Matrix%20Chain%20Multiplication#Egg%20Drop): [Leetcode](https://leetcode.com/problems/super-egg-drop/)
+- [Palindrome Partitioning](Matrix%20Chain%20Multiplication.md#Palindrome%20Partitioning): [Leetcode](https://leetcode.com/problems/palindrome-partitioning-ii/)
+- [Evaluate Expression to True](Matrix%20Chain%20Multiplication.md#Evaluate%20Expression%20to%20True): [CodingNinjas](https://www.codingninjas.com/studio/problems/problem-name-boolean-evaluation_1214650?leftPanelTab=0)
+- [Egg Drop](Matrix%20Chain%20Multiplication.md#Egg%20Drop): [Leetcode](https://leetcode.com/problems/super-egg-drop/)
 
 ### Palindrome Partitioning
 
@@ -943,11 +943,11 @@ Assume we need $n$ drops to find the critical floor for $f$ floors and $2$ eggs.
 With the above concept, the formula can be derived as follows for $f$ floors and $2$ eggs:
 
 $$\begin{gathered}
-n+(n-1)+(n-2)+\ ...\ +2+1>=f\\
-\frac {n*(n+1)} 2>=f\\
-n^2+n-2f>=0\\
-n>=\frac {-1 + \sqrt{1+8f}} 2\\
-n>=\sqrt{0.25+2f}-0.5\\
+n+(n-1)+(n-2)+\ ...\ +2+1\ge f\\
+\frac {n*(n+1)} 2\ge f\\
+n^2+n-2f\ge0\\
+n\ge\frac {-1 + \sqrt{1+8f}} 2\\
+n\ge\sqrt{0.25+2f}-0.5\\
 \end{gathered}$$
 
 This gives us an idea: If $dp$ is a $n$ by $e$ matrix, where $n$ is the number of drops, $e$ is the number of eggs, then $dp[m][k]$ is the number of floors that we can make given $m$ drops with $k$ eggs.

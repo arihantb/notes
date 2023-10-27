@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: 0-1 Knapsack
+title: 0-1-knapsack
 created on: 08-09-2023, 05:56 PM
 tags:
   - aditya_verma
@@ -351,12 +351,12 @@ The space complexity is reduced from $O(n*C)$ to $O(C)$.
 
 ## List of Problem Variations
 
-- [Subset Sum](0-1%20Knapsack#Subset%20Sum): [InterviewBit](https://www.interviewbit.com/problems/subset-sum-problem/)
-- [Equal Sum Partition](0-1%20Knapsack#Equal%20Sum%20Partition): [Leetcode](https://leetcode.com/problems/partition-equal-subset-sum/)
-- [Count of Subsets with a Given Sum](0-1%20Knapsack#Count%20of%20Subsets%20with%20a%20Given%20Sum): [CodingNinjas](https://www.codingninjas.com/studio/problems/count-subsets-with-sum-k_3952532)
-- [Minimum Subset Sum Difference](0-1%20Knapsack#Minimum%20Subset%20Sum%20Difference): [Leetcode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/)
-- [Count of Subsets with a Given Difference](0-1%20Knapsack#Count%20of%20Subsets%20with%20a%20Given%20Difference): [CodingNinjas](https://www.codingninjas.com/studio/problems/partitions-with-given-difference_3751628)
-- [Target Sum](0-1%20Knapsack#Target%20Sum): [Leetcode](https://leetcode.com/problems/target-sum/)
+- [Subset Sum](0-1%20Knapsack.md#Subset%20Sum): [InterviewBit](https://www.interviewbit.com/problems/subset-sum-problem/)
+- [Equal Sum Partition](0-1%20Knapsack.md#Equal%20Sum%20Partition): [Leetcode](https://leetcode.com/problems/partition-equal-subset-sum/)
+- [Count of Subsets with a Given Sum](0-1%20Knapsack.md#Count%20of%20Subsets%20with%20a%20Given%20Sum): [CodingNinjas](https://www.codingninjas.com/studio/problems/count-subsets-with-sum-k_3952532)
+- [Minimum Subset Sum Difference](0-1%20Knapsack.md#Minimum%20Subset%20Sum%20Difference): [Leetcode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/)
+- [Count of Subsets with a Given Difference](0-1%20Knapsack.md#Count%20of%20Subsets%20with%20a%20Given%20Difference): [CodingNinjas](https://www.codingninjas.com/studio/problems/partitions-with-given-difference_3751628)
+- [Target Sum](0-1%20Knapsack.md#Target%20Sum): [Leetcode](https://leetcode.com/problems/target-sum/)
 
 ### Subset Sum
 
@@ -711,7 +711,7 @@ Here, the goal is to find the minimum absolute value of $s_1-s_2$.
 We know that $s_1+s_2=s$, so, $s_1=s-s_2$, substituting the value of $s_1$ in above equation, gives $s-2s_2$.
 Hence, we have to find the value of $|s-2s_2|$.
 
-If $s_2$ < $\frac s 2$, then $s-2s_2>=0$. Hence, the minimum value will occur for the largest possible $s_2$ smaller than $\frac s 2$.
+If $s_2$ < $\frac s 2$, then $s-2s_2\ge0$. Hence, the minimum value will occur for the largest possible $s_2$ smaller than $\frac s 2$.
 
 #### Code Variation
 

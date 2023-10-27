@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: Longest Common Subsequence
+title: longest-common-subsequence
 created on: 11-09-2023, 04:53 PM
 tags:
   - aditya_verma
@@ -353,24 +353,24 @@ The space complexity is reduced from $O(n*m)$ to $O(m)$.
 
 ## List of Problem Variations
 
-- [Print Longest Common Subsequence](Longest%20Common%20Subsequence#Print%20Longest%20Common%20Subsequence)
-- [Longest Common Substring](Longest%20Common%20Subsequence#Longest%20Common%20Substring)
-- [Print Longest Common Substring](Longest%20Common%20Subsequence#Print%20Longest%20Common%20Substring)
-- [Shortest Common Super-sequence](Longest%20Common%20Subsequence#Shortest%20Common%20Super-sequence)
-- [Print Shortest Common Super-sequence](Longest%20Common%20Subsequence#Print%20Shortest%20Common%20Super-sequence)
-- [Minimum Number of Insertions and Deletions](Longest%20Common%20Subsequence#Minimum%20Number%20of%20Insertions%20and%20Deletions)
-- [Longest Repeating Subsequence](Longest%20Common%20Subsequence#Longest%20Repeating%20Subsequence)
-- [Longest Subsequence of s which is Substring of t](Longest%20Common%20Subsequence#Longest%20Subsequence%20of%20s%20which%20is%20Substring%20of%20t)
-- [Count of Distinct Subsequences](Longest%20Common%20Subsequence#Count%20of%20Distinct%20Subsequences)
-- [Longest Palindromic Subsequence](Longest%20Common%20Subsequence#Longest%20Palindromic%20Subsequence)
-- [Count of Palindromic Substring](Longest%20Common%20Subsequence#Count%20of%20Palindromic%20Substring)
-- [Minimum Deletions to Make String Palindromic](Longest%20Common%20Subsequence#Minimum%20Deletions%20to%20Make%20String%20Palindromic)
-- [Minimum Insertions to Make String Palindromic](Longest%20Common%20Subsequence#Minimum%20Insertions%20to%20Make%20String%20Palindromic)
+- [Print Longest Common Subsequence](Longest%20Common%20Subsequence.md#Print%20Longest%20Common%20Subsequence)
+- [Longest Common Substring](Longest%20Common%20Subsequence.md#Longest%20Common%20Substring)
+- [Print Longest Common Substring](Longest%20Common%20Subsequence.md#Print%20Longest%20Common%20Substring)
+- [Shortest Common Super-sequence](Longest%20Common%20Subsequence.md#Shortest%20Common%20Super-sequence)
+- [Print Shortest Common Super-sequence](Longest%20Common%20Subsequence.md#Print%20Shortest%20Common%20Super-sequence)
+- [Minimum Number of Insertions and Deletions](Longest%20Common%20Subsequence.md#Minimum%20Number%20of%20Insertions%20and%20Deletions)
+- [Longest Repeating Subsequence](Longest%20Common%20Subsequence.md#Longest%20Repeating%20Subsequence)
+- [Longest Subsequence of s which is Substring of t](Longest%20Common%20Subsequence.md#Longest%20Subsequence%20of%20s%20which%20is%20Substring%20of%20t)
+- [Count of Distinct Subsequences](Longest%20Common%20Subsequence.md#Count%20of%20Distinct%20Subsequences)
+- [Longest Palindromic Subsequence](Longest%20Common%20Subsequence.md#Longest%20Palindromic%20Subsequence)
+- [Count of Palindromic Substring](Longest%20Common%20Subsequence.md#Count%20of%20Palindromic%20Substring)
+- [Minimum Deletions to Make String Palindromic](Longest%20Common%20Subsequence.md#Minimum%20Deletions%20to%20Make%20String%20Palindromic)
+- [Minimum Insertions to Make String Palindromic](Longest%20Common%20Subsequence.md#Minimum%20Insertions%20to%20Make%20String%20Palindromic)
 
 These two problems are not exactly similar to LCS pattern but the idea to solve these is somewhat close to solving the LCS problem:
 
-- [Longest Palindromic Substring](Longest%20Common%20Subsequence#Longest%20Palindromic%20Substring)
-- [Count of Palindromic Substring](Longest%20Common%20Subsequence#Count%20of%20Palindromic%20Substring)
+- [Longest Palindromic Substring](Longest%20Common%20Subsequence.md#Longest%20Palindromic%20Substring)
+- [Count of Palindromic Substring](Longest%20Common%20Subsequence.md#Count%20of%20Palindromic%20Substring)
 
 ### Print Longest Common Subsequence
 
@@ -1044,7 +1044,7 @@ The rows represent the indices $i$ and columns represent the indices $j$. So, ce
 - The cells below the diagonal are `False`, because, for $s[i:j]$ where $i>j$, it doesn't make any sense.
 - For every other remaining cell to be `True`, we have to check two things:
 	1. First and last character of $s[i:j]$ are equal.
-	2. The string except the first and last character should be palindromic. This can be determined by checking the value of $dp[i+1][j-1]$, as this tells if the string $s[i+1:j-1]$ is palindrome. But this can be done for only those cells, for which $j-i>=2$. For cells with $j-i<2$, the middle string will always be empty, hence, the value of these cells is dependent only on point #1.
+	2. The string except the first and last character should be palindromic. This can be determined by checking the value of $dp[i+1][j-1]$, as this tells if the string $s[i+1:j-1]$ is palindrome. But this can be done for only those cells, for which $j-i\ge2$. For cells with $j-i<2$, the middle string will always be empty, hence, the value of these cells is dependent only on point #1.
 
 ```python
 def longest_palindromic_substring(s: str) -> str:

@@ -17,6 +17,14 @@
     {
       "folder": "Study/Leetcode/Leetcode Solutions",
       "template": "Templates/Leetcode Solutions Template.md"
+    },
+    {
+      "folder": "Study/DSA/Standard Algorithms",
+      "template": "Templates/DSA Template.md"
+    },
+    {
+      "folder": "Study/DSA/Standard Data Structures",
+      "template": "Templates/DSA Template.md"
     }
   ],
   "syntax_highlighting": true,
