@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
+                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
+                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
+                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md"
+                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md"
               }
             }
           },
@@ -176,12 +176,9 @@
   },
   "active": "7c62d76845a2ed31",
   "lastOpenFiles": [
-    "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Bellman-Ford Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Bipartite Graph.md",
-    "Study/DSA/Standard Algorithms/Graph/Kosaraju's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
     "Study/DSA/Standard Algorithms/Graph/Shortest Distance (Directed Graph).md",
+    "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Kosaraju's Algorithm.md",
     "Study/DSA/Standard Algorithms/Graph/Kahn's Algorithm.md",
     "Study/DSA/Standard Algorithms/Graph/Graph Coloring.md",
     "Study/DSA/Standard Algorithms/Graph/Floyd-Warshall Algorithm.md",
@@ -190,6 +187,9 @@
     "Study/DSA/Standard Algorithms/Graph/Dijkstra's Algorithm.md",
     "Study/DSA/Standard Algorithms/Graph/Cycle Detection (Undirected Graph).md",
     "Study/DSA/Standard Algorithms/Graph/Cycle Detection (Directed Graph).md",
+    "Study/DSA/Standard Algorithms/Graph/Bellman-Ford Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Bipartite Graph.md",
+    "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
     "Study/DSA/Bit Manipulation.md",
     "Study/Leetcode/Leetcode Solutions/1611. Minimum One Bit Operations to Make Integers Zero.md",
     "Study/DSA/Standard Algorithms/Graph/Graph Summary.md",

@@ -74,76 +74,76 @@ We maintain a sorted set to get the node with the smallest distance first and to
 
 ```python
 class DijkstraAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end, weight in edges:
-            self.graph[start].append((end, weight))
-            self.graph[end].append((start, weight))
+		for start, end, weight in edges:
+			self.graph[start].append((end, weight))
+			self.graph[end].append((start, weight))
 
-    def __reset(self) -> None:
-	    self.parent = list(range(self.n))
-        self.distance = [inf] * self.n
+	def __reset(self) -> None:
+		self.parent: List[int] = list(range(self.n))
+		self.distance: List[float] = [inf] * self.n
 
-    def shortest_distance_sorted_set(self, src: int) -> List[int]:
-        self.__reset()
-        self.distance[src] = 0
-        sorted_set = SortedSet([(0, src)], key=lambda x: -x[0])
+	def shortest_distance_sorted_set(self, src: int) -> List[float]:
+		self.__reset()
+		self.distance[src] = 0
+		sorted_set = SortedSet([(0, src)], key=lambda x: -x[0])
 
-        while sorted_set:
-            distance, node = sorted_set.pop()
+		while sorted_set:
+			distance, node = sorted_set.pop()
 
-            for neighbor, weight in self.graph[node]:
-                if distance + weight < self.distance[neighbor]:
-                    # Remove previously computed distance which is greater than the current computed distance to avoid redundant computations in future
-                    if self.distance[neighbor] != inf:
-                        sorted_set.remove((self.distance[neighbor], neighbor))
+			for neighbor, weight in self.graph[node]:
+				if distance + weight < self.distance[neighbor]:
+					# Remove previously computed distance which is greater than the current computed distance to avoid redundant computations in future
+					if self.distance[neighbor] != inf:
+						sorted_set.remove((self.distance[neighbor], neighbor))
 
-	                self.parent[neighbor] = node
-                    self.distance[neighbor] = distance + weight
-                    sorted_set.add((distance + weight, neighbor))
+					self.parent[neighbor] = node
+					self.distance[neighbor] = distance + weight
+					sorted_set.add((distance + weight, neighbor))
 
-        return self.distance
+		return self.distance
 
-    def shortest_distance_priority_queue(self, src: int) -> List[int]:
-        self.__reset()
-        self.distance[src] = 0
-        heap = [(0, src)]
+	def shortest_distance_priority_queue(self, src: int) -> List[float]:
+		self.__reset()
+		self.distance[src] = 0
+		heap: List[Tuple[int, int]] = [(0, src)]
 
-        while heap:
-            distance, node = heappop(heap)
+		while heap:
+			distance, node = heappop(heap)
 
-            # Avoid processing duplicate node, if better result already exists
-            if self.distance[node] < distance:
-                continue
+			# Avoid processing duplicate node, if better result already exists
+			if self.distance[node] < distance:
+				continue
 
-            for neighbor, weight in self.graph[node]:
-                if distance + weight < self.distance[neighbor]:
-	                self.parent[neighbor] = node
-                    self.distance[neighbor] = distance + weight
-                    heappush(heap, (distance + weight, neighbor))
+			for neighbor, weight in self.graph[node]:
+				if distance + weight < self.distance[neighbor]:
+					self.parent[neighbor] = node
+					self.distance[neighbor] = distance + weight
+					heappush(heap, (distance + weight, neighbor))
 
-        return self.distance
+		return self.distance
 
 	def print_shortest_path(self, src: int, dest: int) -> List[int]:
-        # Generate the parent list for this src node
-        self.shortest_distance_priority_queue(src)
+		# Generate the parent list for this src node
+		self.shortest_distance_priority_queue(src)
 
-        if self.distance[dest] == inf:
-            return []
+		if self.distance[dest] == inf:
+			return []
 
-        shortest_path = []
-        node = dest
+		shortest_path: List[int] = []
+		node: int = dest
 
-        while self.parent[node] != node:
-            shortest_path.append(node)
-            node = self.parent[node]
+		while self.parent[node] != node:
+			shortest_path.append(node)
+			node = self.parent[node]
 
-        return [src] + shortest_path[::-1]
+		return [src] + shortest_path[::-1]
 ```
 
 ## Complexity Analysis

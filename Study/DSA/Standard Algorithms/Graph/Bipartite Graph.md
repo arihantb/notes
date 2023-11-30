@@ -75,51 +75,51 @@ In the context of identifying bipartite graphs, we can use a 2-coloring approach
 
 ```python
 class BipartiteGraph:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
 
-        self.__init_graph(edges)
+		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
-            self.graph[end].append(start)
+		for start, end in edges:
+			self.graph[start].append(end)
+			self.graph[end].append(start)
 
-    def __reset(self) -> None:
-        self.color = [-1] * self.n
+	def __reset(self) -> None:
+		self.color: List[int] = [-1] * self.n
 
-    def __dfs(self, node: int) -> None:
-        for neighbor in self.graph[node]:
-            if self.color[neighbor] == -1:
-                self.color[neighbor] = not self.color[node]
+	def __dfs(self, node: int) -> bool:
+		for neighbor in self.graph[node]:
+			if self.color[neighbor] == -1:
+				self.color[neighbor] = not self.color[node]
 
 				# If contradiction, return immediately
-                if not self.__dfs(neighbor):
-                    return False
-            elif self.color[neighbor] == self.color[node]:
-                return False
+				if not self.__dfs(neighbor):
+					return False
+			elif self.color[neighbor] == self.color[node]:
+				return False
 
-        return True
+		return True
 
 	def __bfs(self, node: int) -> bool:
 		queue = deque([node])
-        self.color[node] = 0
+		self.color[node] = 0
 
-        while queue:
-            node = queue.popleft()
+		while queue:
+			node = queue.popleft()
 
-            for neighbor in self.graph[node]:
-                if self.color[neighbor] == -1:
-                    self.color[neighbor] = not self.color[node]
-                    queue.append(neighbor)
-                elif self.color[neighbor] == self.color[node]:
-                    return False
+			for neighbor in self.graph[node]:
+				if self.color[neighbor] == -1:
+					self.color[neighbor] = not self.color[node]
+					queue.append(neighbor)
+				elif self.color[neighbor] == self.color[node]:
+					return False
 
-        return True
+		return True
 
-    def is_bipartite_dfs(self) -> bool:
-        self.__reset()
+	def is_bipartite_dfs(self) -> bool:
+		self.__reset()
 
 		# Components can be disconnected
 		for node in range(self.n):
@@ -128,8 +128,8 @@ class BipartiteGraph:
 
 		return True
 
-    def is_bipartite_bfs(self) -> bool:
-        self.__reset()
+	def is_bipartite_bfs(self) -> bool:
+		self.__reset()
 
 		# Components can be disconnected
 		for node in range(self.n):

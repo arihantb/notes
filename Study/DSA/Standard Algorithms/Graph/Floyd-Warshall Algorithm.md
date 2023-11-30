@@ -50,61 +50,61 @@ If the distance from $u$ to $u$ comes out to be negative, then, there exists a c
 
 ```python
 class FloydWarshallAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.child = [[-1] * self.n for _ in range(self.n)]
-        self.distance = [[inf] * self.n for _ in range(self.n)]
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.child: List[List[int]] = [[-1] * self.n for _ in range(self.n)]
+		self.distance: List[List[float]] = [[inf] * self.n for _ in range(self.n)]
 
 		self.__init_distance(edges)
 
 	def __init_distance(self, edges: List[List[int]]) -> None:
-        for i in range(self.n):
-            self.distance[i][i] = 0
+		for i in range(self.n):
+			self.distance[i][i] = 0
 
-        for start, end, weight in edges:
-            self.distance[start][end] = weight
-            self.child[start][end] = end
+		for start, end, weight in edges:
+			self.distance[start][end] = weight
+			self.child[start][end] = end
 
 	def __negative_edge_cycle_detection(self) -> bool:
 		for i in range(self.n):
-            if self.distance[i][i] < 0:
-                return True
+			if self.distance[i][i] < 0:
+				return True
 
 		return False
 
-    def shortest_distance(self) -> List[List[int]]:
-        for k in range(self.n):
-            for i in range(self.n):
-                for j in range(self.n):
-                    if self.distance[i][k] == inf or self.distance[k][j] == inf:
-                        continue
+	def shortest_distance(self) -> List[List[float]]:
+		for k in range(self.n):
+			for i in range(self.n):
+				for j in range(self.n):
+					if self.distance[i][k] == inf or self.distance[k][j] == inf:
+						continue
 
-                    if self.distance[i][k] + self.distance[k][j] < self.distance[i][j]:
-                        self.child[i][j] = self.child[i][k]
-                        self.distance[i][j] = self.distance[i][k] + self.distance[k][j]
+					if self.distance[i][k] + self.distance[k][j] < self.distance[i][j]:
+						self.child[i][j] = self.child[i][k]
+						self.distance[i][j] = self.distance[i][k] + self.distance[k][j]
 
 		if self.__negative_edge_cycle_detection():
 			print('Negative edge cycle detected')
 			return []
 
-        return self.distance
+		return self.distance
 
-    def print_shortest_path(self, src: int, dest: int) -> List[int]:
-        # Generate the child list for entire graph
-        self.shortest_distance()
+	def print_shortest_path(self, src: int, dest: int) -> List[int]:
+		# Generate the child list for entire graph
+		self.shortest_distance()
 
 		# Destination unreachable
-        if self.distance[src][dest] == inf:
-            return []
+		if self.distance[src][dest] == inf:
+			return []
 
-        shortest_path = [src]
-        node = src
+		shortest_path: List[int] = [src]
+		node: int = src
 
-        while node != dest:
-            node = self.child[node][dest]
-            shortest_path.append(node)
+		while node != dest:
+			node = self.child[node][dest]
+			shortest_path.append(node)
 
-        return shortest_path
+		return shortest_path
 ```
 
 ## Complexity Analysis

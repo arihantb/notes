@@ -77,68 +77,68 @@ flowchart LR
 
 ```python
 class KosarajuAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
-        self.strongly_connected_components = []
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
+		self.strongly_connected_components: List[List[int]] = []
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
+		for start, end in edges:
+			self.graph[start].append(end)
 
-    def __reset(self) -> None:
-        self.visited = [False] * self.n
-        self.stack = []
+	def __reset(self) -> None:
+		self.visited: List[bool] = [False] * self.n
+		self.stack: List[int] = []
 
-    def __first_pass_dfs(self, node: int) -> None:
-        self.visited[node] = True
+	def __first_pass_dfs(self, node: int) -> None:
+		self.visited[node] = True
 
-        for neighbor in self.graph[node]:
-            if not self.visited[neighbor]:
-                self.__first_pass_dfs(neighbor)
+		for neighbor in self.graph[node]:
+			if not self.visited[neighbor]:
+				self.__first_pass_dfs(neighbor)
 
-        self.stack.append(node)
+		self.stack.append(node)
 
-    def __second_pass_dfs(self, node: int, component: List[int]) -> List[int]:
-        self.visited[node] = True
-        component.append(node)
+	def __second_pass_dfs(self, node: int, component: List[int]) -> List[int]:
+		self.visited[node] = True
+		component.append(node)
 
-        for neighbor in self.graph[node]:
-            if not self.visited[neighbor]:
-                self.__second_pass_dfs(neighbor, component)
+		for neighbor in self.graph[node]:
+			if not self.visited[neighbor]:
+				self.__second_pass_dfs(neighbor, component)
 
-        return component
+		return component
 
-    def find_strongly_connected_components(self) -> List[List[int]]:
-        self.__reset()
+	def find_strongly_connected_components(self) -> List[List[int]]:
+		self.__reset()
 
 		# Fill in the stack in order of their visiting time
-        for node in range(self.n):
-            if not self.visited[node]:
-                self.__first_pass_dfs(node)
+		for node in range(self.n):
+			if not self.visited[node]:
+				self.__first_pass_dfs(node)
 
-        transposed_graph = defaultdict(list)
+		transposed_graph = defaultdict(list)
 
-        # Transpose the graph
-        for node in self.graph:
-            self.visited[node] = False
+		# Transpose the graph
+		for node in self.graph:
+			self.visited[node] = False
 
-            for neighbor in self.graph[node]:
-                transposed_graph[neighbor].append(node)
+			for neighbor in self.graph[node]:
+				transposed_graph[neighbor].append(node)
 
-        self.graph = transposed_graph
+		self.graph: DefaultDict[int, List[int]] = transposed_graph
 
 		# Perform DFS in the order of stack
-        while self.stack:
-            node = self.stack.pop()
+		while self.stack:
+			node: int = self.stack.pop()
 
-            if not self.visited[node]:
-                strongly_connected_component = self.__second_pass_dfs(node, [])
-self.strongly_connected_components.append(strongly_connected_component)
+			if not self.visited[node]:
+				strongly_connected_component: List[int] = self.__second_pass_dfs(node, [])
+				self.strongly_connected_components.append(strongly_connected_component)
 
-        return self.strongly_connected_components
+		return self.strongly_connected_components
 ```
 
 ## Complexity Analysis

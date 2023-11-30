@@ -59,50 +59,50 @@ Bellman-Ford Algorithm works for graphs with negative edge weights or negative e
 
 ```python
 class BellmanFordAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.edges = edges
-        self.parent = list(range(self.n))
-        self.distance = [inf] * self.n
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.edges: List[List[int]] = edges
+		self.parent = list(range(self.n))
+		self.distance: List[float] = [inf] * self.n
 
 	def __negative_edge_cycle_detection(self) -> bool:
 		for node, neighbor, weight in self.edges:
-            if self.distance[node] + weight < self.distance[neighbor]:
-                return True
+			if self.distance[node] + weight < self.distance[neighbor]:
+				return True
 
 		return False
 
-    def shortest_distance(self, src: int) -> List[int]:
-        self.distance[src] = 0
+	def shortest_distance(self, src: int) -> List[float]:
+		self.distance[src] = 0
 
-        for _ in range(self.n - 1):
-            for node, neighbor, weight in self.edges:
-                if self.distance[node] + weight < self.distance[neighbor]:
-                    self.parent[neighbor] = node
-                    self.distance[neighbor] = self.distance[node] + weight
+		for _ in range(self.n - 1):
+			for node, neighbor, weight in self.edges:
+				if self.distance[node] + weight < self.distance[neighbor]:
+					self.parent[neighbor] = node
+					self.distance[neighbor] = self.distance[node] + weight
 
-        if self.__negative_edge_cycle_detection():
-	        print('Negative edge cycle detected')
-	        return []
+		if self.__negative_edge_cycle_detection():
+			print('Negative edge cycle detected')
+			return []
 
-        return self.distance
+		return self.distance
 
-    def print_shortest_path(self, src: int, dest: int) -> List[int]:
-        # Generate the parent list for this src node
-        self.shortest_distance(src)
+	def print_shortest_path(self, src: int, dest: int) -> List[int]:
+		# Generate the parent list for this src node
+		self.shortest_distance(src)
 
 		# Destination unreachable
-        if self.distance[dest] == inf:
-            return []
+		if self.distance[dest] == inf:
+			return []
 
-        shortest_path = []
-        node = dest
+		shortest_path: List[int] = []
+		node: int = dest
 
-        while self.parent[node] != node:
-            shortest_path.append(node)
-            node = self.parent[node]
+		while self.parent[node] != node:
+			shortest_path.append(node)
+			node = self.parent[node]
 
-        return [src] + shortest_path[::-1]
+		return [src] + shortest_path[::-1]
 ```
 
 ## Complexity Analysis

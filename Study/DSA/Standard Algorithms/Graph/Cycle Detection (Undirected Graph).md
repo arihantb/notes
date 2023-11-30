@@ -63,70 +63,70 @@ If we encounter any such node during DFS traversal whose visited value is $2$, i
 
 ```python
 class CycleDetection:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
-            self.graph[end].append(start)
+		for start, end in edges:
+			self.graph[start].append(end)
+			self.graph[end].append(start)
 
-    def __reset(self) -> None:
-        self.visited = [False] * self.n
+	def __reset(self) -> None:
+		self.visited: List[bool] = [False] * self.n
 
-    def __dfs(self, node: int, parent: int) -> bool:
-        self.visited[node] = True
+	def __dfs(self, node: int, parent: int) -> bool:
+		self.visited[node] = True
 
-        for neighbor in self.graph[node]:
-            if not self.visited[neighbor]:
-	            # If cycle detected, immediately return True
-                if self.__dfs(neighbor, node):
-                    return True
-            # If node is already visited and is not equal to parent node, then there is a cycle
-            elif neighbor != parent:
-                return True
+		for neighbor in self.graph[node]:
+			if not self.visited[neighbor]:
+				# If cycle detected, immediately return True
+				if self.__dfs(neighbor, node):
+					return True
+			# If node is already visited and is not equal to parent node, then there is a cycle
+			elif neighbor != parent:
+				return True
 
-        return False
+		return False
 
-    def __bfs(self, node: int) -> bool:
-        self.visited[node] = True
-        queue = deque([(node, -1)])
+	def __bfs(self, node: int) -> bool:
+		self.visited[node] = True
+		queue = deque([(node, -1)])
 
-        while queue:
-            node, parent = queue.popleft()
+		while queue:
+			node, parent = queue.popleft()
 
-            for neighbor in self.graph[node]:
-                if not self.visited[neighbor]:
-                    queue.append((neighbor, node))
-                    self.visited[neighbor] = True
-                # If node is already visited and is not equal to parent node, then there is a cycle
-                elif neighbor != parent:
-                    return True
+			for neighbor in self.graph[node]:
+				if not self.visited[neighbor]:
+					queue.append((neighbor, node))
+					self.visited[neighbor] = True
+				# If node is already visited and is not equal to parent node, then there is a cycle
+				elif neighbor != parent:
+					return True
 
-        return False
+		return False
 
-    def check_cycle_dfs(self) -> bool:
-        self.__reset()
+	def check_cycle_dfs(self) -> bool:
+		self.__reset()
 
-        for node in range(self.n):
-	        # Immediately return True, if cycle detected
-            if not self.visited[node] and self.__dfs(node, -1):
-                return True
+		for node in range(self.n):
+			# Immediately return True, if cycle detected
+			if not self.visited[node] and self.__dfs(node, -1):
+				return True
 
-        return False
+		return False
 
-    def check_cycle_bfs(self) -> bool:
-        self.__reset()
+	def check_cycle_bfs(self) -> bool:
+		self.__reset()
 
-        for node in range(self.n):
-	        # Immediately return True, if cycle detected
-            if not self.visited[node] and self.__bfs(node):
-                return True
+		for node in range(self.n):
+			# Immediately return True, if cycle detected
+			if not self.visited[node] and self.__bfs(node):
+				return True
 
-        return False
+		return False
 ```
 
 ## Complexity Analysis

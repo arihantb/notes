@@ -116,137 +116,137 @@ We perform the DFS traversal for all the unvisited nodes, because, there is a po
 
 ```python
 class TarjanAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
-        self.strongly_connected_components = []
-        self.bridges = []
-        self.articulation_points = [False] * n
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
+		self.strongly_connected_components: List[List[int]] = []
+		self.bridges: List[List[int]] = []
+		self.articulation_points: List[bool] = [False] * n
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
+		for start, end in edges:
+			self.graph[start].append(end)
 
-    def __reset(self) -> None:
-        self.visited = [False] * self.n
-        self.on_stack = [False] * self.n
-        self.current_time = [0] * self.n
-        self.lowest_time = [0] * self.n
-        self.visiting_time = 1
+	def __reset(self) -> None:
+		self.visited: List[bool] = [False] * self.n
+		self.on_stack: List[bool] = [False] * self.n
+		self.current_time: List[int] = [0] * self.n
+		self.lowest_time: List[int] = [0] * self.n
+		self.visiting_time = 1
 
-    def __strongly_connected_components_dfs(self, node: int, stack: List[int]) -> None:
-        self.visited[node] = True
-        self.current_time[node] = self.lowest_time[node] = self.visiting_time
-        self.visiting_time += 1
-        self.on_stack[node] = True
-        stack.append(node)
+	def __strongly_connected_components_dfs(self, node: int, stack: List[int]) -> None:
+		self.visited[node] = True
+		self.current_time[node] = self.lowest_time[node] = self.visiting_time
+		self.visiting_time += 1
+		self.on_stack[node] = True
+		stack.append(node)
 
-        for neighbor in self.graph[node]:
-            # Perform the DFS if not already visited
-            if not self.visited[neighbor]:
-                self.__strongly_connected_components_dfs(neighbor, stack)
+		for neighbor in self.graph[node]:
+			# Perform the DFS if not already visited
+			if not self.visited[neighbor]:
+				self.__strongly_connected_components_dfs(neighbor, stack)
 
-                # Update the lowest_time post DFS
-                self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
-            # Update the lowest_time if already visited and the adjacent node is on stack
-            elif self.on_stack[neighbor]:
-                self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
+				# Update the lowest_time post DFS
+				self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
+			# Update the lowest_time if already visited and the adjacent node is on stack
+			elif self.on_stack[neighbor]:
+				self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
 
-        # Keeping track of the root of the strongly connected component
-        root = -1
-        strongly_connected_component = []
+		# Keeping track of the root of the strongly connected component
+		root = -1
+		strongly_connected_component: List[int] = []
 
-        # If the node is the root of the strongly connected component
-        if self.lowest_time[node] == self.current_time[node]:
-            # Add the node until it becomes equal to the root node
-            while root != node:
-                root = stack.pop()
-                self.lowest_time[root] = self.current_time[node]
-                self.on_stack[root] = False
-                strongly_connected_component.append(root)
+		# If the node is the root of the strongly connected component
+		if self.lowest_time[node] == self.current_time[node]:
+			# Add the node until it becomes equal to the root node
+			while root != node:
+				root = stack.pop()
+				self.lowest_time[root] = self.current_time[node]
+				self.on_stack[root] = False
+				strongly_connected_component.append(root)
 
-            self.strongly_connected_components.append(strongly_connected_component)
+			self.strongly_connected_components.append(strongly_connected_component)
 
-    def __bridge_dfs(self, node: int, parent: int) -> None:
-        self.visited[node] = True
-        self.current_time[node] = self.lowest_time[node] = self.visiting_time
-        self.visiting_time += 1
+	def __bridge_dfs(self, node: int, parent: int) -> None:
+		self.visited[node] = True
+		self.current_time[node] = self.lowest_time[node] = self.visiting_time
+		self.visiting_time += 1
 
-        for neighbor in self.graph[node]:
-            # We ignore the parent node from the list of adjacent nodes
-            if neighbor != parent:
-                # Perform the DFS if not already visited
-                if not self.visited[neighbor]:
-                    self.__bridge_dfs(neighbor, node)
+		for neighbor in self.graph[node]:
+			# We ignore the parent node from the list of adjacent nodes
+			if neighbor != parent:
+				# Perform the DFS if not already visited
+				if not self.visited[neighbor]:
+					self.__bridge_dfs(neighbor, node)
 
-                    # Update the lowest_time post DFS
-                    self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
+					# Update the lowest_time post DFS
+					self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
 
-                    # Check for possibility of bridge post updating the lowest_time
-                    if self.lowest_time[neighbor] > self.current_time[node]:
-                        self.bridges.append([node, neighbor])
-                # Update the lowest_time if already visited
-                else:
-                    self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
+					# Check for possibility of bridge post updating the lowest_time
+					if self.lowest_time[neighbor] > self.current_time[node]:
+						self.bridges.append([node, neighbor])
+				# Update the lowest_time if already visited
+				else:
+					self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
 
-    def __articulation_point_dfs(self, node: int, parent: int) -> None:
-        self.visited[node] = True
-        self.current_time[node] = self.lowest_time[node] = self.visiting_time
-        self.visiting_time += 1
-        child_nodes = 0
+	def __articulation_point_dfs(self, node: int, parent: int) -> None:
+		self.visited[node] = True
+		self.current_time[node] = self.lowest_time[node] = self.visiting_time
+		self.visiting_time += 1
+		child_nodes = 0
 
-        for neighbor in self.graph[node]:
-            # We ignore the parent node from the list of adjacent nodes
-            if neighbor != parent:
-                # Perform the DFS if not already visited
-                if not self.visited[neighbor]:
-                    self.__articulation_point_dfs(neighbor, node)
+		for neighbor in self.graph[node]:
+			# We ignore the parent node from the list of adjacent nodes
+			if neighbor != parent:
+				# Perform the DFS if not already visited
+				if not self.visited[neighbor]:
+					self.__articulation_point_dfs(neighbor, node)
 
-                    # Update the lowest_time post DFS
-                    self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
+					# Update the lowest_time post DFS
+					self.lowest_time[node] = min(self.lowest_time[node], self.lowest_time[neighbor])
 
-                    # Check for possibility of articulation point post updating the lowest_time
-                    if self.lowest_time[neighbor] >= self.current_time[node] and parent != -1:
-                        self.articulation_points[node] = True
+					# Check for possibility of articulation point post updating the lowest_time
+					if self.lowest_time[neighbor] >= self.current_time[node] and parent != -1:
+						self.articulation_points[node] = True
 
-                    # Increment the count of child nodes
-                    child_nodes += 1
-                # Update the lowest_time if already visited
-                else:
-                    self.lowest_time[node] = min(self.lowest_time[node], self.current_time[neighbor])
+					# Increment the count of child nodes
+					child_nodes += 1
+				# Update the lowest_time if already visited
+				else:
+					self.lowest_time[node] = min(self.lowest_time[node], self.current_time[neighbor])
 
-        # Check if the root has multiple child nodes
-        if child_nodes > 1 and parent == -1:
-            self.articulation_points[node] = True
+		# Check if the root has multiple child nodes
+		if child_nodes > 1 and parent == -1:
+			self.articulation_points[node] = True
 
-    def find_strongly_connected_components(self) -> List[List[int]]:
-        self.__reset()
-
-        for node in range(self.n):
-            if not self.visited[node]:
-                self.__strongly_connected_components_dfs(node, [])
-
-        return self.strongly_connected_components
-
-    def find_bridges(self) -> List[List[int]]:
-        self.__reset()
+	def find_strongly_connected_components(self) -> List[List[int]]:
+		self.__reset()
 
 		for node in range(self.n):
 			if not self.visited[node]:
-		        self.__bridge_dfs(node, -1)
+				self.__strongly_connected_components_dfs(node, [])
 
-        return self.bridges
+		return self.strongly_connected_components
 
-    def find_articulation_points(self) -> List[int]:
-        self.__reset()
+	def find_bridges(self) -> List[List[int]]:
+		self.__reset()
 
-        for node in range(self.n):
-            if not self.visited[node]:
-                self.__articulation_point_dfs(node, -1)
+		for node in range(self.n):
+			if not self.visited[node]:
+				self.__bridge_dfs(node, -1)
 
-        return [node for node in range(self.n) if self.articulation_points[node]]
+		return self.bridges
+
+	def find_articulation_points(self) -> List[int]:
+		self.__reset()
+
+		for node in range(self.n):
+			if not self.visited[node]:
+				self.__articulation_point_dfs(node, -1)
+
+		return [node for node in range(self.n) if self.articulation_points[node]]
 ```
 
 ## Complexity Analysis

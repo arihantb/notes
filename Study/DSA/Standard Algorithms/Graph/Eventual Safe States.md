@@ -70,16 +70,16 @@ Remove these nodes from queue and update the in-degree of the adjacent nodes.
 ## Code
 
 ```python
-class SafeStates:
+class EventualSafeStates:
 	def __init__(self, n: int, edges: List[List[int]]) -> None:
-		self.n = n
+		self.n: int = n
 		self.graph = defaultdict(list)
 
 		# Used only for BFS
-        self.in_degree = [0] * n
+		self.in_degree: List[int] = [0] * n
 
-        # Used only for DFS
-        self.visited = [0] * n
+		# Used only for DFS
+		self.visited: List[int] = [0] * n
 
 		self.__init_graph(edges)
 
@@ -88,7 +88,7 @@ class SafeStates:
 			self.graph[start].append(end)
 
 	def __reset(self) -> None:
-		self.safe_states = [False] * self.n
+		self.safe_states: List[bool] = [False] * self.n
 
 	def __dfs(self, node: int) -> bool:
 		self.visited[node] = 2
@@ -109,15 +109,15 @@ class SafeStates:
 	def __transpose_graph(self) -> None:
 		transposed_graph = defaultdict(list)
 
-        # Transpose the graph
-        for node in self.graph:
-            self.visited[node] = False
+		# Transpose the graph
+		for node in self.graph:
+			self.visited[node] = False
 
-            for neighbor in self.graph[node]:
-                transposed_graph[neighbor].append(node)
-                self.in_degree[node] += 1
+			for neighbor in self.graph[node]:
+				transposed_graph[neighbor].append(node)
+				self.in_degree[node] += 1
 
-        self.graph = transposed_graph
+		self.graph: DefaultDict[int, List[int]] = transposed_graph
 
 	def find_safe_states_dfs(self) -> List[int]:
 		self.__reset()
@@ -132,24 +132,24 @@ class SafeStates:
 	def find_safe_states_bfs(self) -> List[int]:
 		self.__reset()
 
-        self.__transpose_graph()
-    
-        # Push the nodes with in degree 0 initially
-        queue = deque([node for node in range(self.n) if not self.in_degree[node]])
+		self.__transpose_graph()
+	
+		# Push the nodes with in degree 0 initially
+		queue = deque([node for node in range(self.n) if not self.in_degree[node]])
 
-        while queue:
-            node = queue.popleft()
-            self.safe_states[node] = True
+		while queue:
+			node: int = queue.popleft()
+			self.safe_states[node] = True
 
-            for neighbor in self.graph[node]:
-                self.in_degree[neighbor] -= 1
+			for neighbor in self.graph[node]:
+				self.in_degree[neighbor] -= 1
 
-                # If the in degree of the node becomes 0, push it onto the queue
-                if not self.in_degree[neighbor]:
-                    queue.append(neighbor)
+				# If the in degree of the node becomes 0, push it onto the queue
+				if not self.in_degree[neighbor]:
+					queue.append(neighbor)
 
 		# Doing like this to get safe states in ascending order in linear time
-        return [node for node in range(self.n) if self.safe_states[node]]
+		return [node for node in range(self.n) if self.safe_states[node]]
 ```
 
 ## Complexity Analysis

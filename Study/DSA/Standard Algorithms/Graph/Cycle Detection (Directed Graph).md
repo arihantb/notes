@@ -62,62 +62,62 @@ If we encounter any such node during DFS traversal whose visited value is $2$, i
 
 ```python
 class CycleDetection:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
 
-        # Used only for BFS
-        self.in_degree = [0] * n
+		# Used only for BFS
+		self.in_degree: List[int] = [0] * n
 
-        # Used only for DFS
-        self.visited = [0] * n
+		# Used only for DFS
+		self.visited: List[int] = [0] * n
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
-            self.in_degree[end] += 1
+		for start, end in edges:
+			self.graph[start].append(end)
+			self.in_degree[end] += 1
 
-    def __dfs(self, node: int) -> bool:
-        self.visited[node] = 2
+	def __dfs(self, node: int) -> bool:
+		self.visited[node] = 2
 
-        for neighbor in self.graph[node]:
-            if not self.visited[neighbor]:
-                # If cycle detected, immediately return True
-                if self.__dfs(neighbor):
-                    return True
-            # If node is already visited and is in the current path of DFS traversal, then there is a cycle
-            elif self.visited[neighbor] == 2:
-                return True
+		for neighbor in self.graph[node]:
+			if not self.visited[neighbor]:
+				# If cycle detected, immediately return True
+				if self.__dfs(neighbor):
+					return True
+			# If node is already visited and is in the current path of DFS traversal, then there is a cycle
+			elif self.visited[neighbor] == 2:
+				return True
 
-        self.visited[node] = 1
-        return False
+		self.visited[node] = 1
+		return False
 
-    def check_cycle_dfs(self) -> bool:
-        for node in range(self.n):
-            # Immediately return True, if cycle detected
-            if not self.visited[node] and self.__dfs(node):
-                return True
+	def check_cycle_dfs(self) -> bool:
+		for node in range(self.n):
+			# Immediately return True, if cycle detected
+			if not self.visited[node] and self.__dfs(node):
+				return True
 
-        return False
+		return False
 
-    def check_cycle_bfs(self) -> bool:
-        queue = deque([node for node in range(self.n) if not self.in_degree[node]])
-        nodes_visited = 0
+	def check_cycle_bfs(self) -> bool:
+		queue = deque([node for node in range(self.n) if not self.in_degree[node]])
+		nodes_visited = 0
 
-        while queue:
-            node = queue.popleft()
-            nodes_visited += 1
+		while queue:
+			node: int = queue.popleft()
+			nodes_visited += 1
 
-            for neighbor in self.graph[node]:
-                self.in_degree[neighbor] -= 1
+			for neighbor in self.graph[node]:
+				self.in_degree[neighbor] -= 1
 
-                # If the in degree of the node becomes 0, push it onto the queue
-                if not self.in_degree[neighbor]:
-                    queue.append(neighbor)
+				# If the in degree of the node becomes 0, push it onto the queue
+				if not self.in_degree[neighbor]:
+					queue.append(neighbor)
 
-        return nodes_visited != self.n
+		return nodes_visited != self.n
 ```
 
 ## Complexity Analysis

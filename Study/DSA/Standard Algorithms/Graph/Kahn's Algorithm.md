@@ -72,78 +72,78 @@ It can also be used to detect a cycle in a graph.
 
 ```python
 class KahnAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
 
-        # Used only for BFS
-        self.in_degree = [0] * n
+		# Used only for BFS
+		self.in_degree: List[int] = [0] * n
 
-        # Used only for DFS
-        self.visited = [0] * n
+		# Used only for DFS
+		self.visited: List[int] = [0] * n
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
-            self.in_degree[end] += 1
+		for start, end in edges:
+			self.graph[start].append(end)
+			self.in_degree[end] += 1
 
-    def __reset(self) -> None:
-        self.topological_sort = []
+	def __reset(self) -> None:
+		self.topological_sort: List[int] = []
 
-    def __dfs(self, node) -> None:
-        # Mark as visited and in the current path
-        self.visited[node] = 2
+	def __dfs(self, node) -> bool:
+		# Mark as visited and in the current path
+		self.visited[node] = 2
 
-        for neighbor in self.graph[node]:
-            if not self.visited[neighbor]:
-                if self.__dfs(neighbor):
-	                return True
-            # Node is in the current DFS path, indicating a cycle
-            elif self.visited[neighbor] == 2:
-                return True
+		for neighbor in self.graph[node]:
+			if not self.visited[neighbor]:
+				if self.__dfs(neighbor):
+					return True
+			# Node is in the current DFS path, indicating a cycle
+			elif self.visited[neighbor] == 2:
+				return True
 
-        # Post DFS, append the node
-        self.topological_sort.append(node)
+		# Post DFS, append the node
+		self.topological_sort.append(node)
 
-        # Mark as visited and not in the current path
-        self.visited[node] = 1
-        return False
+		# Mark as visited and not in the current path
+		self.visited[node] = 1
+		return False
 
-    def find_topological_sort_dfs(self) -> List[int]:
-        self.__reset()
+	def find_topological_sort_dfs(self) -> List[int]:
+		self.__reset()
 
-        for node in range(self.n):
-            if not self.visited[node]:
-                if self.__dfs(node):
-	                print('Cycle detected')
-		            return []
+		for node in range(self.n):
+			if not self.visited[node]:
+				if self.__dfs(node):
+					print('Cycle detected')
+					return []
 
-        return self.topological_sort[::-1]
+		return self.topological_sort[::-1]
 
-    def find_topological_sort_bfs(self) -> List[int]:
-        self.__reset()
+	def find_topological_sort_bfs(self) -> List[int]:
+		self.__reset()
 
-        # Push the nodes with in degree 0 initially
-        queue = deque([node for node in range(self.n) if not self.in_degree[node]])
+		# Push the nodes with in degree 0 initially
+		queue = deque([node for node in range(self.n) if not self.in_degree[node]])
 
-        while queue:
-            node = queue.popleft()
-            self.topological_sort.append(node)
+		while queue:
+			node: int = queue.popleft()
+			self.topological_sort.append(node)
 
-            for neighbor in self.graph[node]:
-                self.in_degree[neighbor] -= 1
+			for neighbor in self.graph[node]:
+				self.in_degree[neighbor] -= 1
 
-                # If the in degree of the node becomes 0, push it onto the queue
-                if not self.in_degree[neighbor]:
-                    queue.append(neighbor)
+				# If the in degree of the node becomes 0, push it onto the queue
+				if not self.in_degree[neighbor]:
+					queue.append(neighbor)
 
-        if len(self.topological_sort) != self.n:
-            print('Cycle detected')
-            return []
+		if len(self.topological_sort) != self.n:
+			print('Cycle detected')
+			return []
 
-        return self.topological_sort
+		return self.topological_sort
 ```
 
 ## Complexity Analysis

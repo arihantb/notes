@@ -44,48 +44,48 @@ Replace all the connected pixels to the pixel in red of color $1$ to the new col
 
 ```python
 class FloodFill:
-    def __init__(self, grid: List[List[int]]) -> None:
-        self.n = len(grid)
-        self.m = len(grid[0])
-        self.grid = grid
-        self.dx = [0, 0, -1, 1]
-        self.dy = [-1, 1, 0, 0]
+	def __init__(self, grid: List[List[int]]) -> None:
+		self.n: int = len(grid)
+		self.m: int = len(grid[0])
+		self.grid: List[List[int]] = grid
+		self.dx: List[int] = [0, 0, -1, 1]
+		self.dy: List[int] = [-1, 1, 0, 0]
 
-    def __reset(self) -> None:
-        self.visited = set()
+	def __reset(self) -> None:
+		self.visited = set()
 
-    def __dfs(self, row: int, col: int, old_color: int, new_color: int) -> None:
-        self.grid[row][col] = new_color
-        self.visited.add((row, col))
+	def __dfs(self, row: int, col: int, old_color: int, new_color: int) -> None:
+		self.grid[row][col] = new_color
+		self.visited.add((row, col))
 
-        for x, y in zip(self.dx, self.dy):
-            new_row, new_col = row + x, col + y
+		for x, y in zip(self.dx, self.dy):
+			new_row, new_col = row + x, col + y
 
-            if 0 <= new_row < self.n and 0 <= new_col < self.m and (new_row, new_col) not in self.visited and self.grid[new_row][new_col] == old_color:
-                self.__dfs(new_row, new_col, old_color, new_color)
+			if 0 <= new_row < self.n and 0 <= new_col < self.m and (new_row, new_col) not in self.visited and self.grid[new_row][new_col] == old_color:
+				self.__dfs(new_row, new_col, old_color, new_color)
 
-    def flood_fill_dfs(self, start_row: int, start_col: int, new_color: int) -> List[List[int]]:
-        self.__reset()
-        self.dfs(start_row, start_col, self.grid[start_row][start_col], new_color)
-        return self.grid
+	def flood_fill_dfs(self, start_row: int, start_col: int, new_color: int) -> List[List[int]]:
+		self.__reset()
+		self.__dfs(start_row, start_col, self.grid[start_row][start_col], new_color)
+		return self.grid
 
-    def flood_fill_bfs(self, start_row: int, start_col: int, new_color: int) -> List[List[int]]:
-        self.__reset()
-        old_color = self.grid[start_row][start_col]
-        queue = deque([(start_row, start_col)])
+	def flood_fill_bfs(self, start_row: int, start_col: int, new_color: int) -> List[List[int]]:
+		self.__reset()
+		old_color: int = self.grid[start_row][start_col]
+		queue = deque([(start_row, start_col)])
 
-        while queue:
-            row, col = queue.popleft()
-            self.grid[row][col] = new_color
-            self.visited.add((row, col))
+		while queue:
+			row, col = queue.popleft()
+			self.grid[row][col] = new_color
+			self.visited.add((row, col))
 
-            for x, y in zip(self.dx, self.dy):
-                new_row, new_col = row + x, col + y
+			for x, y in zip(self.dx, self.dy):
+				new_row, new_col = row + x, col + y
 
-                if 0 <= new_row < self.n and 0 <= new_col < self.m and (new_row, new_col) not in self.visited and self.grid[new_row][new_col] == old_color:
-                    queue.append((new_row, new_col))
+				if 0 <= new_row < self.n and 0 <= new_col < self.m and (new_row, new_col) not in self.visited and self.grid[new_row][new_col] == old_color:
+					queue.append((new_row, new_col))
 
-        return self.grid
+		return self.grid
 ```
 
 ## Complexity Analysis

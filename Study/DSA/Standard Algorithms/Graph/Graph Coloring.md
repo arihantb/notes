@@ -62,48 +62,48 @@ There is no known polynomial-time algorithm to find the chromatic number of an a
 
 ```python
 class GraphColoring:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
-        self.color = [-1] * self.n
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
+		self.color: List[int] = [-1] * self.n
 
 		self.__init_graph(edges)
 
 	def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end in edges:
-            self.graph[start].append(end)
-            self.graph[end].append(start)
+		for start, end in edges:
+			self.graph[start].append(end)
+			self.graph[end].append(start)
 
-    def __is_safe(self, node: int, color: int) -> bool:
-        for neighbor in self.graph[node]:
-            if self.color[neighbor] == color:
-                return False
+	def __is_safe(self, node: int, color: int) -> bool:
+		for neighbor in self.graph[node]:
+			if self.color[neighbor] == color:
+				return False
 
-        return True
+		return True
 
-    def __backtrack(self, node: int, m: int) -> None:
-        if not self.graph[node]:
-            return True
+	def __backtrack(self, node: int, m: int) -> bool:
+		if not self.graph[node]:
+			return True
 
-        for color in range(m):
-            if self.__is_safe(node, color):
-                self.color[node] = color
-                
-                if self.__backtrack(node + 1, m):
-                    return True
+		for color in range(m):
+			if self.__is_safe(node, color):
+				self.color[node] = color
+				
+				if self.__backtrack(node + 1, m):
+					return True
 
-                self.color[node] = -1
+				self.color[node] = -1
 
-        return False
+		return False
 
-    def color_graph(self, m: int) -> bool:
+	def color_graph(self, m: int) -> bool:
 		# Components can be disconnected
-        for node in range(self.n):
-            if self.color[node] == -1:
-                if not self.__backtrack(node, m):
-                    return False
+		for node in range(self.n):
+			if self.color[node] == -1:
+				if not self.__backtrack(node, m):
+					return False
 
-        return True
+		return True
 ```
 
 ## Complexity Analysis

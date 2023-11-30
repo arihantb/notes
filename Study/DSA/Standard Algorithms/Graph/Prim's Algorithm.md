@@ -67,37 +67,37 @@ The algorithm starts with an arbitrary node and grows the MST one vertex at a ti
 
 ```python
 class PrimAlgorithm:
-    def __init__(self, n: int, edges: List[List[int]]) -> None:
-        self.n = n
-        self.graph = defaultdict(list)
-        self.visited = [False] * self.n
-        self.mst = []
+	def __init__(self, n: int, edges: List[List[int]]) -> None:
+		self.n: int = n
+		self.graph = defaultdict(list)
+		self.visited: List[bool] = [False] * self.n
+		self.mst: List[List[int]] = []
 
-        self.__init_graph(edges)
+		self.__init_graph(edges)
 
-    def __init_graph(self, edges: List[List[int]]) -> None:
-        for start, end, weight in edges:
-            self.graph[start].append((end, weight))
-            self.graph[end].append((start, weight))
+	def __init_graph(self, edges: List[List[int]]) -> None:
+		for start, end, weight in edges:
+			self.graph[start].append((end, weight))
+			self.graph[end].append((start, weight))
 
-    def find_mst(self) -> List[List[int]]:
-        heap = [(0, 0, -1)]
+	def find_mst(self) -> List[List[int]]:
+		heap: List[Tuple[int, int, int]] = [(0, 0, -1)]
 
-        while heap:
-            weight, node, parent = heappop(heap)
+		while heap:
+			weight, node, parent = heappop(heap)
 
 			# First check if not visited then append to mst list
-            if parent != -1 and not self.visited[node]:
-                self.mst.append([parent, node, weight])
+			if parent != -1 and not self.visited[node]:
+				self.mst.append([parent, node, weight])
 
 			# Then mark as visited
-            self.visited[node] = True
+			self.visited[node] = True
 
-            for neighbor, neighbor_weight in self.graph[node]:
-                if not self.visited[neighbor]:
-                    heappush(heap, (neighbor_weight, neighbor, node))
+			for neighbor, neighbor_weight in self.graph[node]:
+				if not self.visited[neighbor]:
+					heappush(heap, (neighbor_weight, neighbor, node))
 
-        return self.mst
+		return self.mst
 ```
 
 ## Complexity Analysis
