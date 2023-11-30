@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "f9b6006c3e1f9cf0",
+        "id": "5706cbcc37afea84",
         "type": "tabs",
         "children": [
           {
-            "id": "27a7530e77eceb5d",
+            "id": "7c62d76845a2ed31",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md",
+                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
                 "mode": "source",
                 "source": false
               }
@@ -69,7 +69,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 327.50418853759766
   },
   "right": {
     "id": "c55f2698ba582b23",
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md",
+                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md",
+                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md"
+                "file": "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md"
               }
             }
           },
@@ -156,11 +156,11 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 277.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -174,35 +174,36 @@
       "table-editor-obsidian:Advanced Tables Toolbar": false
     }
   },
-  "active": "27a7530e77eceb5d",
+  "active": "7c62d76845a2ed31",
   "lastOpenFiles": [
-    "Study/DSA/Standard Algorithms/Pattern Searching/Z.md",
-    "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md",
-    "Study/DSA/Standard Algorithms/Pattern Searching/Pattern Searching Summary.md",
-    "Study/DSA/Standard Algorithms/Sorting/Bubble Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Counting Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Heap Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Selection Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Radix Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Quick Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Merge Sort.md",
+    "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Bellman-Ford Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Bipartite Graph.md",
+    "Study/DSA/Standard Algorithms/Graph/Kosaraju's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Shortest Distance (Directed Graph).md",
+    "Study/DSA/Standard Algorithms/Graph/Kahn's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Graph Coloring.md",
+    "Study/DSA/Standard Algorithms/Graph/Floyd-Warshall Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Flood Fill.md",
+    "Study/DSA/Standard Algorithms/Graph/Eventual Safe States.md",
+    "Study/DSA/Standard Algorithms/Graph/Dijkstra's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Graph/Cycle Detection (Undirected Graph).md",
+    "Study/DSA/Standard Algorithms/Graph/Cycle Detection (Directed Graph).md",
+    "Study/DSA/Bit Manipulation.md",
+    "Study/Leetcode/Leetcode Solutions/1611. Minimum One Bit Operations to Make Integers Zero.md",
+    "Study/DSA/Standard Algorithms/Graph/Graph Summary.md",
+    "Study/DSA/Standard Algorithms/Searching/Searching Summary.md",
+    "Study/DSA/Standard Algorithms/Bitwise/Brian Kernighan's Algorithm.md",
+    "Study/Leetcode/Leetcode Solutions/191. Number of 1 Bits.md",
+    "Study/Leetcode/Leetcode Solutions/2147. Number of Ways to Divide a Long Corridor.md",
     "Study/DSA/Standard Algorithms/Pattern Searching/Knuth–Morris–Pratt.md",
-    "Study/Leetcode/Leetcode Solutions/2. Add Two Numbers.md",
-    "Study/DSA/Standard Algorithms/Sorting/Sorting Summary.md",
-    "Study/DSA/Standard Algorithms/MiniMax.md",
-    "Study/DSA/Standard Algorithms/Manacher's Algorithm.md",
-    "Study/DSA/Standard Algorithms/kSum.md",
-    "Study/DSA/Standard Algorithms/Kadane's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Sorting/Insertion Sort.md",
     "Study/DSA/Dynamic Programming/Dynamic Programming by Aditya Verma/0-1 Knapsack.md",
-    "Study/Leetcode/Leetcode Solutions/19. Remove Nth Node From End of List.md",
-    "Study/Leetcode/Leetcode Solutions/12. Integer to Roman.md",
-    "Study/Leetcode/Leetcode Solutions/13. Roman to Integer.md",
+    "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md",
+    "Study/DSA/Number Theory.md",
+    "Study/DSA/Standard Algorithms/kSum.md",
+    "Interview",
     "Assets/Study/Leetcode/swap-nodes-in-pairs.png",
-    "Study/Leetcode/Leetcode Solutions/50. Pow(x, n).md",
-    "Study/Leetcode/Leetcode Solutions/49. Group Anagrams.md",
-    "Study/Leetcode/Leetcode Solutions/48. Rotate Image.md",
-    "Study/Leetcode/Leetcode Solutions/47. Permutations II.md",
     "Assets/Study/Leetcode/valid-sudoku.png",
     "Study/DSA/Binary Search/Binary Search by Aditya Verma",
     "Study/DSA/Binary Search",
@@ -215,7 +216,6 @@
     "Study/DSA/Standard Algorithms/Sorting",
     "Assets/Study/Leetcode/reverse-linked-list.png",
     "Assets/Study/Leetcode/substring-with-concatenation-of-all-words.png",
-    "Study/DSA/Standard Data Structures/Matrix",
     "Assets/Study/Leetcode/remove-duplicates-from-sorted-array.png",
     "Assets/Study/Leetcode/scramble-string.png",
     "Assets/Study/Leetcode/integer-to-roman.png",
