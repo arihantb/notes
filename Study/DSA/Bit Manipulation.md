@@ -194,4 +194,4 @@ $n = a^2 + b^2 + c^2 + d^2$
 
 7. Virtual Indexing:
 To get the odd index first and then the even indices, e.g. 1, 3, 5, 0, 2, 4:
-$VirtualIndex = ((n << 1) + 1) \% (n | 1)$
+$\text{Virtual Index} = ((n << 1) + 1) \% (n | 1)$

@@ -41,11 +41,11 @@ def heap_sort(arr: List[int]) -> List[int]:
 
 	n = len(arr)
 
-	for index in range((n << 1) - 1, -1, -1):
+	for index in range((n >> 1) - 1, -1, -1):
 		heapify(arr, n, index)
 
 	for index in range(n - 1, 0, -1):
-		arr[index], arr[0] =  arr[0], arr[index]
+		arr[index], arr[0] = arr[0], arr[index]
 		heapify(arr, index, 0)
 
 	return arr

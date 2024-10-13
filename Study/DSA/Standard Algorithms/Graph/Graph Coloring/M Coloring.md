@@ -1,6 +1,6 @@
 ---
 author: Arihant Bedagkar
-title: graph-coloring
+title: m-coloring
 created on: 29-11-2023, 11:50 AM
 tags:
   - graph

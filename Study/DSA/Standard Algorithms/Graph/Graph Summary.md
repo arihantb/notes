@@ -5,6 +5,8 @@ created on: 29-11-2023, 04:03 PM
 tags:
   - graph
   - summary
+  - time_complexity
+  - standard_problems
 ---
 ## Time Complexity Chart
 
@@ -16,7 +18,7 @@ $n$: the length of the list of numbers to be searched for
 | [[Cycle Detection (Directed Graph)]]     |           |              |            |        |
 | [[Cycle Detection (Undirected Graph)]]   |           |              |            |        |
 | [[Flood Fill]]                           |           |              |            |        |
-| [[Graph Coloring]]                       |           |              |            |        |
+| [[M Coloring]]                       |           |              |            |        |
 | [[Kahn's Algorithm]]                     |           |              |            |        |
 | [[Kosaraju's Algorithm]]                 |           |              |            |        |
 | [[Eventual Safe States]]                 |           |              |            |        |
@@ -40,6 +42,29 @@ $n$: the length of the list of numbers to be searched for
 12. Tarjan's algorithm can also be used to find bridges and articulation points in a graph.
 13. Kosaraju's algorithm only gives the strongly connected components.
 14. SCCs are for directed graphs only, whereas bridges and articulation points are for both directed/undirected graphs.
+15. Dijkstra's Algorithm can be optimized for sparse graphs using Fibonacci Heap.
+
+
+| Algorithm                    | Directed Cyclic | Undirected Cyclic | Directed Acyclic | Undirected Acyclic (Trees) |
+| ---------------------------- | --------------- | ----------------- | ---------------- | -------------------------- |
+| [[Hierholzer's Algorithm]]   |                 |                   |                  |                            |
+| [[Kuhn–Munkres Algorithm]]   |                 |                   |                  |                            |
+| [[M Coloring]]               |                 |                   |                  |                            |
+| [[Eventual Safe States]]     |                 |                   |                  |                            |
+| [[Binary Lifting]]           |                 |                   |                  |                            |
+| [[Sparse Table]]             |                 |                   |                  |                            |
+| [[Kruskal's Algorithm]]      |                 |                   |                  |                            |
+| [[Prim's Algorithm]]         |                 |                   |                  |                            |
+| [[Dinic's Algorithm]]        |                 |                   |                  |                            |
+| [[Edmond-Karp Algorithm]]    |                 |                   |                  |                            |
+| [[Ford-Fulkerson Algorithm]] |                 |                   |                  |                            |
+| [[A-Star Algorithm]]         |                 |                   |                  |                            |
+| [[Bellman-Ford Algorithm]]   |                 |                   |                  |                            |
+| [[Dijkstra's Algorithm]]     |                 |                   |                  |                            |
+| [[Floyd-Warshall Algorithm]] |                 |                   |                  |                            |
+| [[Kosaraju's Algorithm]]     |                 |                   |                  |                            |
+| [[Tarjan's Algorithm]]       |                 |                   |                  |                            |
+| [[Kahn's Algorithm]]         |                 |                   |                  |                            |                             |                 |                   |                  |                            |
 
 ## Standard Problems
 

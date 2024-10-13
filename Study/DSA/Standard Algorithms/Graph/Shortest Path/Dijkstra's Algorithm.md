@@ -70,6 +70,8 @@ Usually, the Dijkstra's algorithm is implemented using BFS $+$ priority queue.
 
 We maintain a sorted set to get the node with the smallest distance first and to process the nodes only if we find a better distance node.
 
+**Note:** Dijkstra's Algorithm can be optimized for sparse graphs using Fibonacci Heap instead of Priority Queue.
+
 ## Code
 
 ```python

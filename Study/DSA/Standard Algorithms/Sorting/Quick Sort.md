@@ -33,15 +33,15 @@ Pivot can be chosen randomly using three techniques:
 def quick_sort(arr: List[int]) -> List[int]:
 	def partition(arr: List[int], low: int, high: int) -> int:
 		pivot = arr[high]
-	    i = low - 1
+	    i = low
 
 		for j in range(low, high):
 	        if arr[j] <= pivot:
-	            i += 1
 	            arr[i], arr[j] = arr[j], arr[i]
+	            i += 1
 
-	    arr[i + 1], arr[high] = arr[high], arr[i + 1]
-		return i + 1
+	    arr[i], arr[high] = arr[high], arr[i]
+		return i
 
 	def quick_sort_util(arr: List[int], low: int, high: int) -> List[int]:
 	    if low < high:

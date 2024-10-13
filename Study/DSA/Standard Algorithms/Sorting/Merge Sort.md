@@ -32,9 +32,8 @@ def merge_sort(arr: List[int]) -> List[int]:
 	n = len(arr)
 
 	if n > 1:
-        middle = n >> 1
-        left = merge_sort(arr[:middle])
-        right = merge_sort(arr[middle:])
+        left = merge_sort(arr[:n >> 1])
+        right = merge_sort(arr[n >> 1:])
         i = j = k = 0
 
         while i < len(left) and j < len(right):

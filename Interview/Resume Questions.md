@@ -68,3 +68,8 @@ Performed the gathering, cleaning, interactive visualization and SIRD prediction
 
 ### What is Real‐Time Speech‐to‐Text with Feature Extraction?
 This was another side project, in which I built a voice prescription tool. I used feature extraction from speech using fuzzy logic, MFCC and DTW. Finally, generating a medical prescription based on the extracted features.
+
+## Tips in General
+### Have you solved this coding question previously?
+
+The question seems familiar, and I believe I may have encountered a similar type of question before. Well, I don't remember the exact details, but I can try to solve this question.

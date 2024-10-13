@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "5706cbcc37afea84",
+        "id": "bc6f72b6ac4d3048",
         "type": "tabs",
         "children": [
           {
-            "id": "7c62d76845a2ed31",
+            "id": "0acf5788cfc56108",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
+                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
+                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
+                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md"
+                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md"
               }
             }
           },
@@ -151,7 +151,9 @@
             "state": {
               "type": "all-properties",
               "state": {
-                "sortOrder": "frequency"
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
               }
             }
           }
@@ -171,55 +173,57 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "templater-obsidian:Templater": false,
-      "table-editor-obsidian:Advanced Tables Toolbar": false
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "remotely-save:Remotely Save": false
     }
   },
-  "active": "7c62d76845a2ed31",
+  "active": "6078ec9057a44781",
   "lastOpenFiles": [
-    "Study/DSA/Standard Algorithms/Graph/Shortest Distance (Directed Graph).md",
-    "Study/DSA/Standard Algorithms/Graph/Prim's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Kosaraju's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Kahn's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Graph Coloring.md",
-    "Study/DSA/Standard Algorithms/Graph/Floyd-Warshall Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Flood Fill.md",
-    "Study/DSA/Standard Algorithms/Graph/Eventual Safe States.md",
-    "Study/DSA/Standard Algorithms/Graph/Dijkstra's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Cycle Detection (Undirected Graph).md",
-    "Study/DSA/Standard Algorithms/Graph/Cycle Detection (Directed Graph).md",
-    "Study/DSA/Standard Algorithms/Graph/Bellman-Ford Algorithm.md",
-    "Study/DSA/Standard Algorithms/Graph/Bipartite Graph.md",
-    "Study/DSA/Standard Algorithms/Graph/Tarjan's Algorithm.md",
-    "Study/DSA/Bit Manipulation.md",
-    "Study/Leetcode/Leetcode Solutions/1611. Minimum One Bit Operations to Make Integers Zero.md",
-    "Study/DSA/Standard Algorithms/Graph/Graph Summary.md",
-    "Study/DSA/Standard Algorithms/Searching/Searching Summary.md",
-    "Study/DSA/Standard Algorithms/Bitwise/Brian Kernighan's Algorithm.md",
-    "Study/Leetcode/Leetcode Solutions/191. Number of 1 Bits.md",
-    "Study/Leetcode/Leetcode Solutions/2147. Number of Ways to Divide a Long Corridor.md",
-    "Study/DSA/Standard Algorithms/Pattern Searching/Knuth–Morris–Pratt.md",
-    "Study/DSA/Dynamic Programming/Dynamic Programming by Aditya Verma/0-1 Knapsack.md",
-    "Study/DSA/Standard Algorithms/Pattern Searching/Rabin-Karp.md",
+    "Study/DSA/Standard Data Structures/Graph/Disjoint Set.md",
+    "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
     "Study/DSA/Number Theory.md",
+    "Study/DSA/Bit Manipulation.md",
+    "Study/DSA/Dynamic Programming/Dynamic Programming by Aditya Verma/0-1 Knapsack.md",
+    "Study/Leetcode/Leetcode Solutions/2406. Divide Intervals Into Minimum Number of Groups.md",
+    "Study/Leetcode/Leetcode Solutions/2147. Number of Ways to Divide a Long Corridor.md",
+    "Study/Leetcode/Leetcode Solutions/1611. Minimum One Bit Operations to Make Integers Zero.md",
+    "Study/Leetcode/Leetcode Solutions/1409. Queries on a Permutation With Key.md",
+    "Study/DSA/Binary Search/Binary Search Pattern.md",
+    "Study/DSA/Standard Algorithms/MiniMax.md",
+    "Study/DSA/Standard Algorithms/Manacher's Algorithm.md",
     "Study/DSA/Standard Algorithms/kSum.md",
-    "Interview",
+    "Study/DSA/Standard Algorithms/Kadane's Algorithm.md",
+    "Study/DSA/Standard Algorithms/Sorting/Heap Sort.md",
+    "Study/DSA/Standard Algorithms/Sorting/Insertion Sort.md",
+    "Study/DSA/Standard Algorithms/Sorting/Merge Sort.md",
+    "Study/DSA/Standard Algorithms/Sorting/Quick Sort.md",
+    "Study/DSA/Standard Algorithms/Sorting/Selection Sort.md",
+    "Study/DSA/Standard Algorithms/Bitwise/Brian Kernighan's Algorithm.md",
+    "Interview/DoorDash/Behavioral Questions.md",
+    "Study/DSA.zip",
+    "Interview/React Questions.md",
+    "Interview/JavaScript Questions.md",
+    "Interview/Frontend Questions.md",
+    "Interview/Behavioral Questions.md",
+    "Interview/AI-ML Questions.md",
+    "Design video streaming service.png",
+    "Pasted image 20240107143510.png",
+    "Interview/DoorDash",
+    "Interview/System Design",
+    "Study/DSA/Standard Algorithms/Graph/Network Flow/Untitled",
+    "Study/DSA/Standard Algorithms/Graph/Bipartite Matching",
+    "Study/DSA/Standard Algorithms/Graph/Lowest Common Ancestor",
+    "Study/DSA/Standard Algorithms/Graph/Eulerian Path and Circuit",
+    "Study/DSA/Standard Algorithms/Graph/Network Flow",
+    "Study/DSA/Standard Algorithms/Graph/Implementations",
+    "Study/DSA/Standard Algorithms/Graph/Minimum Spanning Tree",
     "Assets/Study/Leetcode/swap-nodes-in-pairs.png",
     "Assets/Study/Leetcode/valid-sudoku.png",
-    "Study/DSA/Binary Search/Binary Search by Aditya Verma",
-    "Study/DSA/Binary Search",
-    "Study/DSA/Standard Algorithms/Miscellaneous",
-    "Assets/Study/DSA/Standard Algorithms/selection-sort.mp4",
-    "Assets/Study/DSA/Standard Algorithms/insertion-sort.mp4",
-    "Assets/Study/DSA/Standard Algorithms",
-    "Assets/Study/DSA",
-    "Assets/Study/DSA/Standard Algorithms/selection-sort.mp4",
-    "Study/DSA/Standard Algorithms/Sorting",
     "Assets/Study/Leetcode/reverse-linked-list.png",
     "Assets/Study/Leetcode/substring-with-concatenation-of-all-words.png",
     "Assets/Study/Leetcode/remove-duplicates-from-sorted-array.png",
     "Assets/Study/Leetcode/scramble-string.png",
     "Assets/Study/Leetcode/integer-to-roman.png",
-    "Assets/Study/Leetcode/remove-nth-node-end-of-list.png",
-    "Assets/Study/Leetcode/zigzag-conversion.png"
+    "Assets/Study/Leetcode/remove-nth-node-end-of-list.png"
   ]
 }

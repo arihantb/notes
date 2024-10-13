@@ -51,7 +51,7 @@ flowchart LR
 
 ## Introduction
 
-We can use [[Graph Coloring]] technique to identify if a graph is Bipartite.
+We can use [[M Coloring]] technique to identify if a graph is Bipartite.
 
 In the context of identifying bipartite graphs, we can use a 2-coloring approach, where we aim to color the vertices with two colors (commonly denoted as $0$ and $1$) in a way that no adjacent vertices share the same color. Here's how the process works:
 
