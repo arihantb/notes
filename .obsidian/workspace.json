@@ -4,19 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "bc6f72b6ac4d3048",
+        "id": "07ea3ac6562ae7a5",
         "type": "tabs",
         "children": [
           {
-            "id": "0acf5788cfc56108",
+            "id": "68fabdcec7748c4e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
-                "mode": "source",
-                "source": false
-              }
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
@@ -38,8 +36,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
             }
           },
           {
@@ -54,7 +55,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "Search"
             }
           },
           {
@@ -62,14 +65,16 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
             }
           }
         ]
       }
     ],
     "direction": "horizontal",
-    "width": 327.50418853759766
+    "width": 241.5
   },
   "right": {
     "id": "c55f2698ba582b23",
@@ -85,7 +90,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
+                "file": "Study/DSA/Standard Algorithms/Kadane's Algorithm.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -93,7 +98,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Kadane's Algorithm"
             }
           },
           {
@@ -102,10 +109,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
+                "file": "Study/DSA/Standard Algorithms/Kadane's Algorithm.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Kadane's Algorithm"
             }
           },
           {
@@ -115,8 +124,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
             }
           },
           {
@@ -125,8 +138,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md"
-              }
+                "file": "Study/DSA/Standard Algorithms/Kadane's Algorithm.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Kadane's Algorithm"
             }
           },
           {
@@ -134,7 +152,9 @@
             "type": "leaf",
             "state": {
               "type": "git-view",
-              "state": {}
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
             }
           },
           {
@@ -142,7 +162,9 @@
             "type": "leaf",
             "state": {
               "type": "advanced-tables-toolbar",
-              "state": {}
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Plugin no longer active"
             }
           },
           {
@@ -154,7 +176,9 @@
                 "sortOrder": "frequency",
                 "showSearch": false,
                 "searchQuery": ""
-              }
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
             }
           }
         ],
@@ -177,37 +201,45 @@
       "remotely-save:Remotely Save": false
     }
   },
-  "active": "6078ec9057a44781",
+  "active": "68fabdcec7748c4e",
   "lastOpenFiles": [
-    "Study/DSA/Standard Data Structures/Graph/Disjoint Set.md",
-    "Study/Leetcode/Leetcode Solutions/632. Smallest Range Covering Elements from K Lists.md",
-    "Study/DSA/Number Theory.md",
-    "Study/DSA/Bit Manipulation.md",
-    "Study/DSA/Dynamic Programming/Dynamic Programming by Aditya Verma/0-1 Knapsack.md",
-    "Study/Leetcode/Leetcode Solutions/2406. Divide Intervals Into Minimum Number of Groups.md",
+    "Study/Leetcode/Leetcode Solutions/2040. Kth Smallest Product of Two Sorted Arrays.md",
     "Study/Leetcode/Leetcode Solutions/2147. Number of Ways to Divide a Long Corridor.md",
-    "Study/Leetcode/Leetcode Solutions/1611. Minimum One Bit Operations to Make Integers Zero.md",
-    "Study/Leetcode/Leetcode Solutions/1409. Queries on a Permutation With Key.md",
-    "Study/DSA/Binary Search/Binary Search Pattern.md",
-    "Study/DSA/Standard Algorithms/MiniMax.md",
-    "Study/DSA/Standard Algorithms/Manacher's Algorithm.md",
-    "Study/DSA/Standard Algorithms/kSum.md",
+    "Study/Leetcode/Leetcode Solutions/2200. Find All K-Distant Indices in an Array.md",
+    "Study/Leetcode/Leetcode Solutions/2966. Divide Array Into Arrays With Max Difference.md",
+    "Study/Leetcode/Leetcode Solutions/2406. Divide Intervals Into Minimum Number of Groups.md",
+    "Study/Leetcode/Leetcode Solutions/2294. Partition Array Such That Maximum Difference Is K.md",
+    "Study/Leetcode/Leetcode Solutions/1394. Find Lucky Integer in an Array.md",
+    "Study/Leetcode/Leetcode Solutions/2081. Sum of k-Mirror Numbers.md",
+    "Study/Leetcode/Leetcode Solutions/458. Poor Pigs.md",
+    "Study/Leetcode/Leetcode Solutions/216. Combination Sum III.md",
+    "Study/Leetcode/Leetcode Solutions/49. Group Anagrams.md",
+    "Study/Leetcode/Leetcode Solutions/12. Integer to Roman.md",
+    "Assets/Study/Leetcode/find-all-k-distant-indices-in-an-array.png",
+    "Assets/Study/Leetcode/integer-to-roman.png",
+    "Assets/Study/Leetcode/substring-with-concatenation-of-all-words.png",
+    "Assets/Study/Leetcode/scramble-string.png",
+    "Assets/Study/Leetcode/remove-nth-node-end-of-list.png",
+    "Assets/Study/Leetcode/reverse-linked-list.png",
+    "Assets/Study/Leetcode/remove-duplicates-from-sorted-array.png",
+    "Assets/Study/Leetcode/zigzag-conversion.png",
+    "Assets/Study/Leetcode/valid-sudoku.png",
+    "Assets/Study/Leetcode/swap-nodes-in-pairs.png",
+    "Study/Leetcode/Leetcode Solutions/54. Spiral Matrix.md",
+    "Study/Leetcode/Leetcode Solutions/53. Maximum Subarray.md",
     "Study/DSA/Standard Algorithms/Kadane's Algorithm.md",
-    "Study/DSA/Standard Algorithms/Sorting/Heap Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Insertion Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Merge Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Quick Sort.md",
-    "Study/DSA/Standard Algorithms/Sorting/Selection Sort.md",
-    "Study/DSA/Standard Algorithms/Bitwise/Brian Kernighan's Algorithm.md",
-    "Interview/DoorDash/Behavioral Questions.md",
+    "Study/Leetcode/Leetcode Solutions/730. Count Different Palindromic Subsequences.md",
+    "Study/Leetcode/Leetcode Solutions/2138. Divide a String Into Groups of Size k.md",
+    "Study/Leetcode/Leetcode Solutions/3405. Count the Number of Arrays with K Matching Adjacent Elements.md",
+    "Study/Leetcode/Leetcode Solutions/52. N-Queens II.md",
+    "Study/Leetcode/Leetcode Solutions/51. N-Queens.md",
+    "Study/Leetcode/Leetcode Solutions/48. Rotate Image.md",
+    "Untitled.md",
+    "Study/Leetcode/Leetcode Solutions/847. Shortest Path Visiting All Nodes.md",
+    "Study/Leetcode/Leetcode Solutions/1337. The K Weakest Rows in a Matrix.md",
+    "Study/Leetcode/Leetcode Solutions/1409. Queries on a Permutation With Key.md",
+    "Study/Leetcode/Leetcode Solutions/1611. Minimum One Bit Operations to Make Integers Zero.md",
     "Study/DSA.zip",
-    "Interview/React Questions.md",
-    "Interview/JavaScript Questions.md",
-    "Interview/Frontend Questions.md",
-    "Interview/Behavioral Questions.md",
-    "Interview/AI-ML Questions.md",
-    "Design video streaming service.png",
-    "Pasted image 20240107143510.png",
     "Interview/DoorDash",
     "Interview/System Design",
     "Study/DSA/Standard Algorithms/Graph/Network Flow/Untitled",
@@ -216,14 +248,6 @@
     "Study/DSA/Standard Algorithms/Graph/Eulerian Path and Circuit",
     "Study/DSA/Standard Algorithms/Graph/Network Flow",
     "Study/DSA/Standard Algorithms/Graph/Implementations",
-    "Study/DSA/Standard Algorithms/Graph/Minimum Spanning Tree",
-    "Assets/Study/Leetcode/swap-nodes-in-pairs.png",
-    "Assets/Study/Leetcode/valid-sudoku.png",
-    "Assets/Study/Leetcode/reverse-linked-list.png",
-    "Assets/Study/Leetcode/substring-with-concatenation-of-all-words.png",
-    "Assets/Study/Leetcode/remove-duplicates-from-sorted-array.png",
-    "Assets/Study/Leetcode/scramble-string.png",
-    "Assets/Study/Leetcode/integer-to-roman.png",
-    "Assets/Study/Leetcode/remove-nth-node-end-of-list.png"
+    "Study/DSA/Standard Algorithms/Graph/Minimum Spanning Tree"
   ]
 }

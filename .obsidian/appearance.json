@@ -2,6 +2,7 @@
   "accentColor": "",
   "baseFontSize": 18,
   "monospaceFontFamily": "Menlo",
-  "interfaceFontFamily": "",
-  "textFontFamily": ""
+  "interfaceFontFamily": "Maple Mono",
+  "textFontFamily": "Maple Mono",
+  "theme": "obsidian"
 }
