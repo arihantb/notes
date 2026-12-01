@@ -1,8 +1,9 @@
 {
   "accentColor": "",
-  "baseFontSize": 18,
-  "monospaceFontFamily": "Menlo",
-  "interfaceFontFamily": "Maple Mono",
-  "textFontFamily": "Maple Mono",
-  "theme": "obsidian"
+  "baseFontSize": 14,
+  "monospaceFontFamily": "Monaspace Neon",
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "theme": "obsidian",
+  "showRibbon": true
 }
